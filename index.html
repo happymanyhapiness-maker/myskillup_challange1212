@@ -349,8 +349,10 @@
           <svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 14-5.2M20 12a8 8 0 0 1-14 5.2M17 4v3.2H13.8M7 20v-3.2h3.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div>
-          <div class="quick-link-num" id="review-count">0問</div>
+          <div class="quick-link-num" id="review-count">0/15問</div>
           <div class="quick-link-label">復習する</div>
+          <div class="quick-link-label" id="review-waiting"></div>
+          <div class="quick-link-label" id="review-day-status"></div>
         </div>
       </div>
     </div>
@@ -456,8 +458,8 @@
         <div class="fb-block-title">やさしい用語メモ</div>
         <div class="fb-term" id="fb-term"></div>
       </div>
-      <div class="fb-mastered" id="fb-mastered">🌟 この問題は3回連続正解！しばらく復習に出てきません</div>
-      <div class="fb-mastered" id="fb-weak-set" style="background:#FAEEF0; color:#B85C6B;">📌 復習でも間違えたので「苦手」に登録しました。優先的に復習に出します</div>
+      <div class="fb-mastered" id="fb-mastered">🌟 この問題は習得済みになりました！次の復習は90日後です</div>
+      <div class="fb-mastered" id="fb-weak-set" style="background:#FAEEF0; color:#B85C6B;">📌 この問題は「苦手」として記録しました。次の復習に出します</div>
       <div class="fb-mastered" id="fb-weak-cleared" style="background:#EFF6F1; color:#3E7A5C;">🎉 苦手を克服しました！</div>
     </div>
 
@@ -488,6 +490,7 @@
     </div>
     <button class="btn btn-solid btn-full" id="story-result-next" type="button" hidden></button>
     <button class="btn btn-outline btn-full" id="story-result-back" type="button" hidden onclick="returnToStory()">ストーリーへ戻る</button>
+    <button class="btn btn-outline btn-full" id="result-review-more" type="button" hidden onclick="startReview()">追加で5問復習する</button>
     <button class="btn btn-solid btn-full" id="result-top" onclick="goTop()">トップへ戻る</button>
   </section>
 
@@ -876,6 +879,19 @@ const ACTIVE_CATEGORIES = CATEGORIES.filter(c => QUESTIONS.some(q => q.category 
 ============================================================ */
 const STORAGE_KEY = 'dm-study-progress';
 const DAY = 24 * 60 * 60 * 1000;
+const JST_OFFSET = 9 * 60 * 60 * 1000;
+const MASTERY_INTERVALS = [1, 3, 7, 30, 90];
+const REVIEW_TARGET = 15;
+const EXTRA_REVIEW_SIZE = 5;
+const OVERDUE_DAYS = 14;
+
+function reviewDay(timestamp = Date.now()){
+  return Math.floor((timestamp + JST_OFFSET) / DAY);
+}
+
+function reviewDateAfter(timestamp, days){
+  return (reviewDay(timestamp) + days) * DAY - JST_OFFSET;
+}
 
 function loadProgress(fallback = {}){
   try{
@@ -995,7 +1011,6 @@ function renderTodaysPick(){
   if(!title || !desc || !mainBtn || !oneBtn) return;
 
   const totalNew = getNewQuestions(9999).length;
-  const reviewCount = getCombinedReviewQueue(QUESTIONS.length).length;
   const cat = chooseTodaysPickCategory();
   const done = isTodaysPickCompleted();
 
@@ -1003,10 +1018,7 @@ function renderTodaysPick(){
     title.textContent = '全問一周済みです';
     desc.textContent = 'ここからは復習と模擬試験で定着チェックしましょう。シラバス確定後に、本番仕様へ寄せていきます。';
 
-    mainBtn.disabled = reviewCount === 0;
-    mainBtn.textContent = reviewCount > 0 ? `復習する（${reviewCount}問）` : '復習はありません';
-    mainBtn.className = reviewCount > 0 ? 'btn btn-solid' : 'btn btn-disabled';
-    mainBtn.onclick = () => startReview();
+    mainBtn.hidden = true;
 
     oneBtn.disabled = false;
     oneBtn.textContent = '模擬試験へ';
@@ -1015,6 +1027,7 @@ function renderTodaysPick(){
     return;
   }
 
+  mainBtn.hidden = false;
   const catNewCount = getNewQuestions(9999, cat.key).length;
   title.textContent = `${cat.name}、いってみましょう`;
   desc.textContent = done
@@ -1112,46 +1125,73 @@ function confirmedStreak(entry){
     entry.correctStreak === 2 ? 1 : 0;
 }
 
+/* 旧履歴は読むだけで段階へ対応付け、確実な情報だけを使う。 */
+function masteryLevel(entry){
+  if(!entry?.seen) return null;
+  if(Number.isInteger(entry.masteryLevel)) return entry.masteryLevel;
+  if(entry.streakVersion === 1){
+    return entry.mastered ? 4 : Math.min(3, entry.correctStreak);
+  }
+  return confirmedStreak(entry) === 1 ? 1 : null;
+}
+
+function isMastered(entry){
+  const level = masteryLevel(entry);
+  return level === null ? !!entry?.mastered && !!entry.seen : level === 4;
+}
+
+function isWeak(entry){
+  return masteryLevel(entry) === 0;
+}
+
+function answeredToday(entry, day = reviewDay()){
+  return entry?.lastReviewedDay === day ||
+    (Number.isFinite(entry?.lastAnsweredAt) && reviewDay(entry.lastAnsweredAt) === day);
+}
+
 function recordAnswer(qid, isCorrect, isReviewMode, sessionAnswer){
   const progress = loadProgress(null);
   if(!progress) return null;
   const current = getEntry(qid, progress);
-  const entry = { ...current, streakVersion:1 };
+  const now = Date.now();
+  const day = reviewDay(now);
+  if(isReviewMode && answeredToday(current, day)) return null;
+
+  const entry = { ...current, streakVersion:1, seen:true, lastAnsweredAt:now };
   if(current.seen && current.streakVersion !== 1) entry.legacyProgress = current;
 
-  const now = Date.now();
-  entry.seen = true;
-  entry.lastAnsweredAt = now;
-  if(isCorrect){
-    entry.correctCount++;
-    entry.correctStreak = confirmedStreak(current) + 1;
-    entry.mastered = entry.correctStreak >= 3;
-    entry.weak = false;
-    // 初見で正解したときの7日間隔は、連続正解数と独立して維持する。
-    const days = entry.mastered ? 90 : (!current.seen || entry.correctStreak >= 2 ? 7 : 3);
-    entry.nextReviewAt = now + days * DAY;
-  } else {
-    entry.wrongCount++;
-    entry.correctStreak = 0;
-    entry.mastered = false;
-    entry.nextReviewAt = now + DAY;
-    entry.weak = !!isReviewMode;
-  }
+  const previousLevel = masteryLevel(current) ?? 0;
+  entry.masteryLevel = isCorrect ? Math.min(4, previousLevel + 1) : Math.max(0, previousLevel - 1);
+  entry.mastered = entry.masteryLevel === 4;
+  const newlyMastered = entry.mastered && previousLevel < 4;
+  entry.weak = entry.masteryLevel === 0;
+  entry.correctStreak = isCorrect ? confirmedStreak(current) + 1 : 0;
+  entry.wrongStreak = isCorrect ? 0 : (current.wrongStreak || 0) + 1;
+  if(isCorrect) entry.correctCount++;
+  else entry.wrongCount++;
+
+  let days = MASTERY_INTERVALS[entry.masteryLevel];
+  if(isCorrect && !current.seen) days = 7;
+  if(!isCorrect && previousLevel === 4) days = 7;
+  if(entry.wrongStreak >= 2) days = 1;
+  entry.nextReviewAt = reviewDateAfter(now, days);
+  if(isReviewMode) entry.lastReviewedDay = day;
+
   if(sessionAnswer){
-    const { correctCount, correctStreak, wrongCount, mastered, weak } = entry;
+    const { correctCount, correctStreak, wrongCount, mastered, weak, masteryLevel } = entry;
     entry.sessionAnswer = {
-      ...sessionAnswer, wasWeak:!!current.weak,
-      feedback:{ correctCount, correctStreak, wrongCount, mastered, weak }
+      ...sessionAnswer, wasWeak:isWeak(current),
+      feedback:{ correctCount, correctStreak, wrongCount, mastered, weak, masteryLevel,
+        newlyMastered }
     };
   }
   progress[qid] = entry;
   if(!saveProgress(progress)) return null;
   PROGRESS = progress;
   markStudiedToday();
-  return entry;
+  return { ...entry, newlyMastered };
 }
 
-/* 「新規」：まだ一度も解いていない問題を取り出す */
 function getNewQuestions(limit, catKey){
   const pool = QUESTIONS.filter(q => {
     if(catKey && q.category !== catKey) return false;
@@ -1172,11 +1212,9 @@ function getReviewQueue(limit, catKey){
   }).map(q => {
     const e = PROGRESS[q.id];
     let priority;
-    if(e.weak) priority = 0;
-    else if(e.mastered) priority = 99;
-    else if(e.correctStreak === 0) priority = 1;
-    else if(e.correctStreak === 1) priority = 2;
-    else priority = 3;
+    const level = masteryLevel(e);
+    if(level !== null) priority = level;
+    else priority = e.weak ? 0 : (e.mastered ? 4 : 3);
     return { q, priority, due: e.nextReviewAt == null || e.nextReviewAt <= now, nextReviewAt: e.nextReviewAt || 0 };
   }).filter(x => x.due);
 
@@ -1197,20 +1235,52 @@ function getCombinedReviewQueue(limit, catKey){
     if(status === '誤判定') definite.push(q);
     if(status === '判定保留') pending.push(q);
   }
+  const now = Date.now();
+  const day = reviewDay(now);
   const due = getReviewQueue(QUESTIONS.length, catKey);
   const unique = new Map([...definite, ...due, ...pending].map(q => [q.id, q]));
-  return [...unique.values()].slice(0, limit);
+  const urgent = [], overdue = [], routine = [];
+  for(const q of unique.values()){
+    const entry = PROGRESS[q.id];
+    if(answeredToday(entry, day)) continue;
+    if(confirmationReviewStatus(entry) === '誤判定' || entry.wrongStreak >= 2){
+      urgent.push(q);
+    } else if(Number.isFinite(entry.nextReviewAt) && day - reviewDay(entry.nextReviewAt) >= OVERDUE_DAYS){
+      overdue.push(q);
+    } else {
+      routine.push(q);
+    }
+  }
+  overdue.sort((a,b) => PROGRESS[a.id].nextReviewAt - PROGRESS[b.id].nextReviewAt);
+  const queue = urgent;
+  let slot = countReviewedToday(day);
+  while(overdue.length || routine.length){
+    const chooseOverdue = !routine.length || (overdue.length && ++slot % EXTRA_REVIEW_SIZE === 0);
+    if(!overdue.length) queue.push(routine.shift());
+    else queue.push((chooseOverdue ? overdue : routine).shift());
+  }
+  return queue.slice(0, limit);
+}
+
+function countReviewedToday(day = reviewDay()){
+  return QUESTIONS.filter(q => PROGRESS[q.id]?.lastReviewedDay === day).length;
+}
+
+function dailyReview(){
+  const count = countReviewedToday();
+  const queue = getCombinedReviewQueue(QUESTIONS.length);
+  return { count, queue, complete:count >= REVIEW_TARGET || queue.length === 0 };
 }
 
 function getCategoryStats(catKey){
   const qs = QUESTIONS.filter(q => q.category === catKey);
   if(qs.length === 0) return { total:0, mastered:0, pct:0 };
-  const masteredCount = qs.filter(q => PROGRESS[q.id] && PROGRESS[q.id].mastered).length;
+  const masteredCount = qs.filter(q => isMastered(PROGRESS[q.id])).length;
   return { total: qs.length, mastered: masteredCount, pct: Math.round((masteredCount/qs.length)*100) };
 }
 function getOverallPct(){
   if(QUESTIONS.length===0) return 0;
-  const masteredCount = QUESTIONS.filter(q => PROGRESS[q.id] && PROGRESS[q.id].mastered).length;
+  const masteredCount = QUESTIONS.filter(q => isMastered(PROGRESS[q.id])).length;
   return Math.round((masteredCount/QUESTIONS.length)*100);
 }
 
@@ -1269,10 +1339,14 @@ function renderIndex(){
   document.getElementById('new-count').textContent = `${newQueue.length}問`;
   newLink.classList.toggle('muted', newQueue.length === 0);
 
-  const reviewQueue = getCombinedReviewQueue(QUESTIONS.length);
+  const review = dailyReview();
   const reviewLink = document.getElementById('review-link');
-  document.getElementById('review-count').textContent = `${reviewQueue.length}問`;
-  reviewLink.classList.toggle('muted', reviewQueue.length === 0);
+  document.getElementById('review-count').textContent = `${Math.min(review.count, REVIEW_TARGET)}/${REVIEW_TARGET}問`;
+  document.getElementById('review-waiting').textContent = `復習待ち：${review.queue.length}問`;
+  document.getElementById('review-day-status').textContent = review.complete
+    ? (review.queue.length ? '今日の復習完了・追加5問' : '今日の復習完了')
+    : '今日の復習（目安）';
+  reviewLink.classList.toggle('muted', review.queue.length === 0);
 
   document.getElementById('top-date').textContent =
     new Date().toLocaleDateString('ja-JP', { year:'numeric', month:'2-digit', day:'2-digit', weekday:'short' });
@@ -1319,15 +1393,11 @@ function openDetail(key, from){
   const actionEl = document.getElementById('detail-action');
   if(stats.total){
     const newCount = getNewQuestions(9999, key).length;
-    const reviewCount = getCombinedReviewQueue(QUESTIONS.length, key).length;
     let html = '';
     if(newCount > 0){
       html += `<button class="btn btn-solid btn-full" onclick="startNewForCategory('${key}')">新しい問題を解く（${newCount}問）</button>`;
     } else {
       html += `<div class="detail-empty">この分野は新規問題を解き終えました。復習で定着させましょう。</div>`;
-    }
-    if(reviewCount > 0){
-      html += `<div style="margin-top:10px;"><button class="btn btn-outline btn-full" onclick="startReview(${reviewCount},'${key}')">この分野を復習する（${reviewCount}問）</button></div>`;
     }
     actionEl.innerHTML = html;
   } else {
@@ -1414,14 +1484,34 @@ function startNewForCategory(key, limit){
 function startNewQuiz(limit){
   startQuizFromQueue(getNewQuestions(limit || 5), 'new', 'normal');
 }
-function startReview(limit, catKey){
-  const queue = getCombinedReviewQueue(limit || 10, catKey);
-  if(queue.length === 0) return;
-  startQuizFromQueue(queue, 'review', 'normal');
+function startReview(){
+  PROGRESS = loadProgress(PROGRESS);
+  const review = dailyReview();
+  const limit = review.complete ? EXTRA_REVIEW_SIZE : REVIEW_TARGET - review.count;
+  if(review.queue.length === 0){ renderIndex(); return; }
+  startQuizFromQueue(review.queue.slice(0, limit), 'review', review.complete ? 'reviewExtra' : 'normal');
+}
+
+function skipAnsweredReviewQuestions(){
+  if(currentMode !== 'review') return;
+  while(quizIndex < quizQueue.length){
+    const qid = quizQueue[quizIndex].id;
+    if(getSavedQuizAnswer(qid) || !answeredToday(PROGRESS[qid])) break;
+    quizIndex++;
+    quizSkipped++;
+  }
 }
 
 function renderQuestion(){
+  skipAnsweredReviewQuestions();
+  if(quizIndex >= quizQueue.length){ showResult(); return; }
   const q = quizQueue[quizIndex];
+  if(currentMode === 'review' && quizSource !== 'reviewExtra' &&
+      countReviewedToday() >= REVIEW_TARGET && !getSavedQuizAnswer(q.id)){
+    quizQueue = quizQueue.slice(0, quizIndex);
+    showResult();
+    return;
+  }
   quizAnswered = false;
   const note = document.getElementById('q-save-note');
   note.hidden = true;
@@ -1441,7 +1531,7 @@ function renderQuestion(){
   if(storyExercise) modeLabel = '関連演習';
   if(confirmation) modeLabel = `確認復習｜${confirmation}`;
   document.getElementById('q-mode-badge').textContent = modeLabel;
-  document.getElementById('q-weak-badge').style.display = (entry && entry.weak) ? 'inline-block' : 'none';
+  document.getElementById('q-weak-badge').style.display = isWeak(entry) ? 'inline-block' : 'none';
   document.getElementById('q-text').textContent = q.question;
 
   const choicesEl = document.getElementById('q-choices');
@@ -1510,7 +1600,11 @@ function selectChoice(i){
   }
 
   const isCorrect = i === q.answer;
-  const wasWeak = !!PROGRESS[q.id]?.weak;
+  if(currentMode === 'review' && answeredToday(PROGRESS[q.id])){
+    renderQuestion();
+    return;
+  }
+  const wasWeak = isWeak(PROGRESS[q.id]);
   const isReview = currentMode === 'review';
   const confirmation = isReview ? confirmationReviewStatus(PROGRESS[q.id]) : null;
   const receipt = storyExercise ? null : { id:quizSessionId, index:quizIndex, choice:i, confirmation };
@@ -1556,7 +1650,7 @@ function finishQuizAnswer(i, entry, wasWeak){
     document.getElementById('fb-term-wrap').style.display = 'none';
   }
 
-  document.getElementById('fb-mastered').classList.toggle('show', isCorrect && entry.mastered && entry.correctStreak === 3);
+  document.getElementById('fb-mastered').classList.toggle('show', isCorrect && (entry.newlyMastered ?? (entry.mastered && entry.correctStreak === 3)));
   document.getElementById('fb-weak-set').classList.toggle('show', entry.weak && !wasWeak);
   document.getElementById('fb-weak-cleared').classList.toggle('show', wasWeak && !entry.weak && isCorrect);
 
@@ -1593,23 +1687,25 @@ function showResult(){
     completeTodaysPick();
   }
   clearSession();
-  renderResult(correctCount, quizQueue.length - quizSkipped, false);
+  renderResult(correctCount, quizQueue.length - quizSkipped, false, currentMode === 'review');
   quizSource = 'normal';
 }
 
-function renderResult(correct, total, fromStory){
+function renderResult(correct, total, fromStory, fromReview){
   document.getElementById('result-score').innerHTML = `${correct}<small>/${total}</small>`;
   const overall = getOverallPct();
   document.getElementById('result-ring-num').innerHTML = `${overall}<small>%</small>`;
   document.getElementById('result-new-count').textContent = `${getNewQuestions(9999).length}問`;
-  document.getElementById('result-review-count').textContent = `${getCombinedReviewQueue(QUESTIONS.length).length}問`;
+  const review = dailyReview();
+  document.getElementById('result-review-count').textContent = `${review.queue.length}問`;
+  document.getElementById('result-review-more').hidden = !fromReview || !review.complete || !review.queue.length;
 
   const ratio = correct / total;
   const msg = document.getElementById('result-msg');
   const sub = document.getElementById('result-sub');
   if(total === 0){
     msg.textContent = '集計対象の回答はありません';
-    sub.textContent = '旧バージョンの保存位置から再開しました。';
+    sub.textContent = '次の学習はトップ画面から選べます。';
   } else if(ratio === 1){
     msg.textContent = 'お見事です';
     sub.textContent = 'この調子で、また明日も少しずつ進めましょう';
@@ -1619,6 +1715,10 @@ function renderResult(correct, total, fromStory){
   } else {
     msg.textContent = '今日も一歩進みました';
     sub.textContent = 'ここ、少し苦手かも。いっしょに復習しよう';
+  }
+  if(fromReview && review.complete){
+    msg.textContent = '今日の復習は完了です';
+    sub.textContent = 'おつかれさまでした。ここまでで十分です。';
   }
   sub.hidden = fromStory;
   const top = document.getElementById('result-top');
