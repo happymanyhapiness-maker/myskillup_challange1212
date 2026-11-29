@@ -122,6 +122,7 @@
   .q-tag-row{ display:flex; align-items:center; gap:10px; margin-bottom: 12px; }
   .q-tag{ font-size: 10.5px; font-weight:700; letter-spacing:0.2em; color:#B08A6C; }
   .q-weak-badge{ font-size:10px; font-weight:700; color:#fff; background:#B85C6B; padding:3px 9px; border-radius:999px; letter-spacing:0.05em; }
+  #confirmation-review-entry{ margin-bottom:12px; }
   .q-mode-badge{ font-size:10px; font-weight:700; color:#7A7480; background:#E4DED2; padding:3px 9px; border-radius:999px; letter-spacing:0.05em; }
   .q-text{ font-family:'BIZ UDPGothic',sans-serif; font-size: 15.5px; line-height:1.95; font-weight:700; margin-bottom: 28px; white-space:pre-wrap; }
 
@@ -356,6 +357,9 @@
       </div>
     </div>
 
+    <div id="confirmation-review-entry" hidden>
+      <button class="btn btn-outline btn-full" id="confirmation-review-btn" type="button" onclick="startConfirmationReview()">確認復習</button>
+    </div>
     <button class="story-entry" type="button" onclick="showStoryList(true)"><strong>ストーリーから学ぶ</strong><span aria-hidden="true">→</span></button>
 
     <div class="feature">
@@ -446,6 +450,7 @@
     </div>
     <div class="q-text" id="q-text"></div>
     <div class="choices" id="q-choices"></div>
+    <p id="q-save-note" role="status" hidden></p>
 
     <div class="feedback" id="q-feedback">
       <div class="feedback-head" id="fb-head"></div>
@@ -877,14 +882,19 @@ const ACTIVE_CATEGORIES = CATEGORIES.filter(c => QUESTIONS.some(q => q.category 
 const STORAGE_KEY = 'dm-study-progress';
 const DAY = 24 * 60 * 60 * 1000;
 
-function loadProgress(){
+function loadProgress(fallback = {}){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  }catch(e){ return {}; }
+    if(raw === null) return {};
+    const progress = JSON.parse(raw);
+    return progress && typeof progress === 'object' && !Array.isArray(progress) ? progress : fallback;
+  }catch(e){ return fallback; }
 }
 function saveProgress(p){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }catch(e){}
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+    return true;
+  }catch(e){ return false; }
 }
 let PROGRESS = loadProgress();
 
@@ -1029,9 +1039,8 @@ function renderTodaysPick(){
 /* ============================================================
    中断・再開セッション（localStorage）
    キー: dm-study-session
-   値: { ids: [問題id...], quizIndex, correctCount, mode }
-   ※ 常に「まだ回答していない問題」の時点で保存されるので、
-     再開すると必ずその問題から始められる。
+   出題位置と回答前のスコアを保存する。
+   回答控えは進捗と一緒に保存し、回答後の画面を再開できるようにする。
 ============================================================ */
 const SESSION_KEY = 'dm-study-session';
 
@@ -1039,7 +1048,8 @@ function saveSession(){
   try{
     localStorage.setItem(SESSION_KEY, JSON.stringify({
       ids: quizQueue.map(q => q.id),
-      quizIndex, correctCount, mode: currentMode, source: quizSource
+      quizIndex, correctCount, mode: currentMode, source: quizSource,
+      id: quizSessionId, skipped: quizSkipped
     }));
   }catch(e){}
 }
@@ -1069,6 +1079,7 @@ function renderResumeCard(){
 function resumeSession(){
   const session = loadSession();
   if(!session) return;
+  PROGRESS = loadProgress(PROGRESS);
   const restored = session.ids.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
   if(restored.length === 0){ clearSession(); renderResumeCard(); return; }
   quizQueue = restored;
@@ -1076,6 +1087,9 @@ function resumeSession(){
   correctCount = session.correctCount || 0;
   currentMode = session.mode || 'new';
   quizSource = session.source || 'normal';
+  quizSkipped = session.skipped || 0;
+  quizLegacyUncertain = !session.id && !!PROGRESS[restored[quizIndex].id]?.seen;
+  quizSessionId = session.id || (quizLegacyUncertain ? null : createQuizSessionId());
   showScreen('screen-question');
   renderQuestion();
 }
@@ -1092,54 +1106,53 @@ function pauseQuiz(){
   goTop();
 }
 
-function getEntry(qid){
-  return PROGRESS[qid] || { seen:false, weak:false, correctStreak:0, correctCount:0, wrongCount:0, lastAnsweredAt:null, nextReviewAt:null, mastered:false };
+function getEntry(qid, progress = PROGRESS){
+  return progress[qid] || { seen:false, weak:false, correctStreak:0, correctCount:0, wrongCount:0, lastAnsweredAt:null, nextReviewAt:null, mastered:false };
 }
 
-/* 正誤を記録し、次回復習タイミングを更新する
-   ・「新規」で初回から正解 → もともと知識がある可能性が高いとみなし、
-     いきなり7日後スタート（優先度を低く）にする
-   ・「新規」で不正解 → 初見なのは当然。まだ「苦手」にはせず、翌日以降の復習待ちにする
-   ・「復習」で不正解 → ここで初めて「苦手」に登録し、優先的に復習へ回す
-   ・正解2回目以降 → 通常どおり段階的に間隔を延ばす
-   ・正解3回目以降 → 「習得済み」として90日後まで優先度を下げる（苦手フラグも解除） */
-function recordAnswer(qid, isCorrect, isReviewMode){
-  markStudiedToday();
-  const entry = getEntry(qid);
+/* 旧形式で安全に引き継げる正解は、回答が1件と分かる場合に限る。 */
+function confirmedStreak(entry){
+  if(entry.streakVersion === 1) return entry.correctStreak;
+  return entry.correctCount === 1 && entry.wrongCount === 0 &&
+    entry.correctStreak === 2 ? 1 : 0;
+}
+
+function recordAnswer(qid, isCorrect, isReviewMode, sessionAnswer){
+  const progress = loadProgress(null);
+  if(!progress) return null;
+  const current = getEntry(qid, progress);
+  const entry = { ...current, streakVersion:1 };
+  if(current.seen && current.streakVersion !== 1) entry.legacyProgress = current;
+
   const now = Date.now();
-  const isFirstAttempt = !entry.seen;
   entry.seen = true;
   entry.lastAnsweredAt = now;
   if(isCorrect){
     entry.correctCount++;
-    if(isFirstAttempt){
-      // 新規で一発正解＝もともと強い分野とみなし、streak2相当（7日後）からスタート
-      entry.correctStreak = 2;
-      entry.mastered = false;
-      entry.weak = false;
-      entry.nextReviewAt = now + 7 * DAY;
-    } else {
-      entry.correctStreak++;
-      if(entry.correctStreak >= 3){
-        entry.mastered = true;
-        entry.weak = false;
-        entry.nextReviewAt = now + 90 * DAY;
-      } else {
-        entry.mastered = false;
-        entry.weak = false; // 復習で正解できたら苦手は解除
-        const days = entry.correctStreak === 1 ? 3 : 7;
-        entry.nextReviewAt = now + days * DAY;
-      }
-    }
+    entry.correctStreak = confirmedStreak(current) + 1;
+    entry.mastered = entry.correctStreak >= 3;
+    entry.weak = false;
+    // 初見で正解したときの7日間隔は、連続正解数と独立して維持する。
+    const days = entry.mastered ? 90 : (!current.seen || entry.correctStreak >= 2 ? 7 : 3);
+    entry.nextReviewAt = now + days * DAY;
   } else {
     entry.wrongCount++;
     entry.correctStreak = 0;
     entry.mastered = false;
-    entry.nextReviewAt = now + 1 * DAY;
-    entry.weak = !!isReviewMode; // 復習で間違えたときだけ「苦手」判定
+    entry.nextReviewAt = now + DAY;
+    entry.weak = !!isReviewMode;
   }
-  PROGRESS[qid] = entry;
-  saveProgress(PROGRESS);
+  if(sessionAnswer){
+    const { correctCount, correctStreak, wrongCount, mastered, weak } = entry;
+    entry.sessionAnswer = {
+      ...sessionAnswer, wasWeak:!!current.weak,
+      feedback:{ correctCount, correctStreak, wrongCount, mastered, weak }
+    };
+  }
+  progress[qid] = entry;
+  if(!saveProgress(progress)) return null;
+  PROGRESS = progress;
+  markStudiedToday();
   return entry;
 }
 
@@ -1174,6 +1187,21 @@ function getReviewQueue(limit, catKey){
 
   scored.sort((a,b) => a.priority - b.priority || a.nextReviewAt - b.nextReviewAt);
   return scored.slice(0, limit || 10).map(x => x.q);
+}
+
+function confirmationReviewStatus(entry){
+  if(!entry?.seen || !entry.mastered || entry.streakVersion === 1) return null;
+  return entry.correctCount < 3 ? '誤判定' : '判定保留';
+}
+
+function getConfirmationReviewQuestions(){
+  const definite = [], pending = [];
+  for(const q of QUESTIONS){
+    const status = confirmationReviewStatus(PROGRESS[q.id]);
+    if(status === '誤判定') definite.push(q);
+    if(status === '判定保留') pending.push(q);
+  }
+  return [...definite, ...pending];
 }
 
 function getCategoryStats(catKey){
@@ -1211,6 +1239,9 @@ function buildGlossary(catFilter){
    TOP：分野インデックス・ダッシュボード描画
 ============================================================ */
 function renderIndex(){
+  const confirmationCount = getConfirmationReviewQuestions().length;
+  document.getElementById('confirmation-review-entry').hidden = confirmationCount === 0;
+  document.getElementById('confirmation-review-btn').textContent = `確認復習（${confirmationCount}問）`;
   const el = document.getElementById('index-list');
   const main5 = ACTIVE_CATEGORIES.slice(0,5);
   el.innerHTML = main5.map((c,i) => {
@@ -1352,12 +1383,20 @@ function backFromGlossary(){
    出題ロジック
 ============================================================ */
 let quizQueue = [], quizIndex = 0, correctCount = 0, currentMode = 'new', quizSource = 'normal';
+let quizSessionId, quizAnswered, quizSkipped, quizLegacyUncertain;
+
+function createQuizSessionId(){
+  return Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+}
 
 function startQuizFromQueue(qs, mode, source){
   if(qs.length === 0) return;
   quizQueue = qs;
   currentMode = mode || 'new';
   quizSource = source || 'normal';
+  quizSessionId = storyExercise ? null : createQuizSessionId();
+  quizSkipped = 0;
+  quizLegacyUncertain = false;
   quizIndex = 0;
   correctCount = 0;
   showScreen('screen-question');
@@ -1383,14 +1422,21 @@ function startNewQuiz(limit){
 function startReview(limit, catKey){
   const queue = getReviewQueue(limit || 10, catKey);
   if(queue.length === 0) return;
-  quizQueue = queue; currentMode = 'review'; quizSource = 'normal';
-  quizIndex = 0; correctCount = 0;
-  showScreen('screen-question');
-  renderQuestion();
+  startQuizFromQueue(queue, 'review', 'normal');
+}
+
+function startConfirmationReview(){
+  PROGRESS = loadProgress(PROGRESS);
+  const [question] = getConfirmationReviewQuestions();
+  if(!question){ goTop(); return; }
+  startQuizFromQueue([question], 'confirm', 'confirmation');
 }
 
 function renderQuestion(){
   const q = quizQueue[quizIndex];
+  quizAnswered = false;
+  const note = document.getElementById('q-save-note');
+  note.hidden = true;
   const batch = storyExercise?.batch ? storyExercise : null;
   const index = batch ? batch.index : quizIndex;
   const count = batch ? batch.links.length : quizQueue.length;
@@ -1399,8 +1445,13 @@ function renderQuestion(){
   document.getElementById('q-progress-bar').style.width = `${(index/count)*100}%`;
   document.getElementById('q-back').textContent = storyExercise ? '← ストーリーへ戻る' : '← 中断する';
   document.getElementById('q-tag').textContent = q.tag;
-  document.getElementById('q-mode-badge').textContent = storyExercise ? '関連演習' : (currentMode === 'review' ? '復習' : '新規');
   const entry = PROGRESS[q.id];
+  const modeBadge = document.getElementById('q-mode-badge');
+  if(currentMode === 'confirm'){
+    modeBadge.textContent = `確認復習｜${confirmationReviewStatus(entry)}`;
+  } else {
+    modeBadge.textContent = storyExercise ? '関連演習' : (currentMode === 'review' ? '復習' : '新規');
+  }
   document.getElementById('q-weak-badge').style.display = (entry && entry.weak) ? 'inline-block' : 'none';
   document.getElementById('q-text').textContent = q.question;
 
@@ -1418,7 +1469,22 @@ function renderQuestion(){
   document.getElementById('fb-weak-cleared').classList.remove('show');
   document.getElementById('q-next-btn').style.display = 'none';
 
-  if(!storyExercise) saveSession();
+  if(storyExercise || currentMode === 'confirm') return;
+  if(!quizLegacyUncertain) saveSession();
+  const saved = getSavedQuizAnswer(q.id);
+  if(saved){
+    finishQuizAnswer(saved.choice, saved.feedback, saved.wasWeak);
+  } else if(quizLegacyUncertain){
+    document.querySelectorAll('#q-choices .choice').forEach(el => { el.onclick = null; });
+    note.textContent = '旧バージョンで保存した出題です。回答済みか確認できないため、集計せず次に進みます。';
+    note.hidden = false;
+    showQuizNextButton();
+  }
+}
+
+function getSavedQuizAnswer(qid){
+  const saved = PROGRESS[qid]?.sessionAnswer;
+  return saved && saved.id === quizSessionId && saved.index === quizIndex ? saved : null;
 }
 
 /* 解答後の見出し：状況（初回・復習・連続正解・間違いの回数）に合わせて、いくつかの言い方から選ぶ */
@@ -1446,12 +1512,39 @@ function caseLeadText(isCorrect, c){
 }
 
 function selectChoice(i){
-  if(storyExercise?.answered) return;
+  if(quizAnswered || quizLegacyUncertain || storyExercise?.answered) return;
+  const q = quizQueue[quizIndex];
+  PROGRESS = loadProgress(PROGRESS);
+  const isConfirmation = currentMode === 'confirm';
+  if(isConfirmation && !confirmationReviewStatus(PROGRESS[q.id])){
+    startConfirmationReview();
+    return;
+  }
+  const saved = storyExercise || isConfirmation ? null : getSavedQuizAnswer(q.id);
+  if(saved){
+    finishQuizAnswer(saved.choice, saved.feedback, saved.wasWeak);
+    return;
+  }
+
+  const isCorrect = i === q.answer;
+  const wasWeak = !!PROGRESS[q.id]?.weak;
+  const receipt = storyExercise || isConfirmation ? null : { id:quizSessionId, index:quizIndex, choice:i };
+  const entry = recordAnswer(q.id, isCorrect, currentMode === 'review' || isConfirmation, receipt);
+  const note = document.getElementById('q-save-note');
+  note.hidden = !!entry;
+  if(!entry){
+    note.textContent = '回答を保存できませんでした。もう一度お試しください。';
+    return;
+  }
+  finishQuizAnswer(i, entry, wasWeak);
+  if(storyExercise) recordStoryExercise(Number(isCorrect), 1);
+}
+
+function finishQuizAnswer(i, entry, wasWeak){
+  quizAnswered = true;
   const q = quizQueue[quizIndex];
   const isCorrect = i === q.answer;
-  const wasWeak = !!(PROGRESS[q.id] && PROGRESS[q.id].weak);
   if(isCorrect) correctCount++;
-  const entry = recordAnswer(q.id, isCorrect, currentMode === 'review');
 
   document.querySelectorAll('#q-choices .choice').forEach(el => {
     const idx = Number(el.dataset.index);
@@ -1478,22 +1571,34 @@ function selectChoice(i){
     document.getElementById('fb-term-wrap').style.display = 'none';
   }
 
-  document.getElementById('fb-mastered').classList.toggle('show', entry.mastered);
+  document.getElementById('fb-mastered').classList.toggle('show', isCorrect && entry.mastered && entry.correctStreak === 3);
   document.getElementById('fb-weak-set').classList.toggle('show', entry.weak && !wasWeak);
   document.getElementById('fb-weak-cleared').classList.toggle('show', wasWeak && !entry.weak && isCorrect);
 
+  showQuizNextButton();
+}
+
+function showQuizNextButton(){
   const nextBtn = document.getElementById('q-next-btn');
   nextBtn.style.display = 'block';
-  if(storyExercise){
-    recordStoryExercise(Number(isCorrect), 1);
-    nextBtn.textContent = storyExerciseNextLabel();
+  if(currentMode === 'confirm'){
+    nextBtn.textContent = getConfirmationReviewQuestions().length ? '次の確認復習へ' : 'トップへ戻る';
   } else {
-    nextBtn.textContent = (quizIndex+1 < quizQueue.length) ? 'つぎへ' : '結果を見る';
+    nextBtn.textContent = storyExercise ? storyExerciseNextLabel() :
+      (quizIndex+1 < quizQueue.length ? 'つぎへ' : '結果を見る');
   }
 }
 
 function nextQuestion(){
   if(storyExercise){ advanceStoryExercise(); return; }
+  if(!quizAnswered && !quizLegacyUncertain) return;
+  if(currentMode === 'confirm'){ startConfirmationReview(); return; }
+  if(quizLegacyUncertain){
+    quizSkipped++;
+    quizSessionId = createQuizSessionId();
+  }
+  quizLegacyUncertain = false;
+  quizAnswered = false;
   quizIndex++;
   if(quizIndex < quizQueue.length){
     renderQuestion();
@@ -1508,7 +1613,7 @@ function showResult(){
     completeTodaysPick();
   }
   clearSession();
-  renderResult(correctCount, quizQueue.length, false);
+  renderResult(correctCount, quizQueue.length - quizSkipped, false);
   quizSource = 'normal';
 }
 
@@ -1522,7 +1627,10 @@ function renderResult(correct, total, fromStory){
   const ratio = correct / total;
   const msg = document.getElementById('result-msg');
   const sub = document.getElementById('result-sub');
-  if(ratio === 1){
+  if(total === 0){
+    msg.textContent = '集計対象の回答はありません';
+    sub.textContent = '旧バージョンの保存位置から再開しました。';
+  } else if(ratio === 1){
     msg.textContent = 'お見事です';
     sub.textContent = 'この調子で、また明日も少しずつ進めましょう';
   } else if(ratio >= 0.6){
