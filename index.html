@@ -122,7 +122,6 @@
   .q-tag-row{ display:flex; align-items:center; gap:10px; margin-bottom: 12px; }
   .q-tag{ font-size: 10.5px; font-weight:700; letter-spacing:0.2em; color:#B08A6C; }
   .q-weak-badge{ font-size:10px; font-weight:700; color:#fff; background:#B85C6B; padding:3px 9px; border-radius:999px; letter-spacing:0.05em; }
-  #confirmation-review-entry{ margin-bottom:12px; }
   .q-mode-badge{ font-size:10px; font-weight:700; color:#7A7480; background:#E4DED2; padding:3px 9px; border-radius:999px; letter-spacing:0.05em; }
   .q-text{ font-family:'BIZ UDPGothic',sans-serif; font-size: 15.5px; line-height:1.95; font-weight:700; margin-bottom: 28px; white-space:pre-wrap; }
 
@@ -312,8 +311,7 @@
     <div class="dash">
       <div class="dash-charm"></div>      <div class="dash-item">
         <div class="dash-label">連続学習</div>
-        <div class="dash-num accent" id="top-streak">4<small>日</small></div>
-          <div class="dash-num accent" id="top-streak">4<small>日</small></div>
+        <div class="dash-num accent" id="top-streak">0<small>日</small></div>
         <div class="dash-streak-dots" id="top-streak-dots"></div>
       </div>
       <div class="dash-item">
@@ -357,9 +355,6 @@
       </div>
     </div>
 
-    <div id="confirmation-review-entry" hidden>
-      <button class="btn btn-outline btn-full" id="confirmation-review-btn" type="button" onclick="startConfirmationReview()">確認復習</button>
-    </div>
     <button class="story-entry" type="button" onclick="showStoryList(true)"><strong>ストーリーから学ぶ</strong><span aria-hidden="true">→</span></button>
 
     <div class="feature">
@@ -1000,7 +995,7 @@ function renderTodaysPick(){
   if(!title || !desc || !mainBtn || !oneBtn) return;
 
   const totalNew = getNewQuestions(9999).length;
-  const reviewCount = getReviewQueue(9999).length;
+  const reviewCount = getCombinedReviewQueue(QUESTIONS.length).length;
   const cat = chooseTodaysPickCategory();
   const done = isTodaysPickCompleted();
 
@@ -1194,14 +1189,17 @@ function confirmationReviewStatus(entry){
   return entry.correctCount < 3 ? '誤判定' : '判定保留';
 }
 
-function getConfirmationReviewQuestions(){
+function getCombinedReviewQueue(limit, catKey){
   const definite = [], pending = [];
   for(const q of QUESTIONS){
+    if(catKey && q.category !== catKey) continue;
     const status = confirmationReviewStatus(PROGRESS[q.id]);
     if(status === '誤判定') definite.push(q);
     if(status === '判定保留') pending.push(q);
   }
-  return [...definite, ...pending];
+  const due = getReviewQueue(QUESTIONS.length, catKey);
+  const unique = new Map([...definite, ...due, ...pending].map(q => [q.id, q]));
+  return [...unique.values()].slice(0, limit);
 }
 
 function getCategoryStats(catKey){
@@ -1239,9 +1237,6 @@ function buildGlossary(catFilter){
    TOP：分野インデックス・ダッシュボード描画
 ============================================================ */
 function renderIndex(){
-  const confirmationCount = getConfirmationReviewQuestions().length;
-  document.getElementById('confirmation-review-entry').hidden = confirmationCount === 0;
-  document.getElementById('confirmation-review-btn').textContent = `確認復習（${confirmationCount}問）`;
   const el = document.getElementById('index-list');
   const main5 = ACTIVE_CATEGORIES.slice(0,5);
   el.innerHTML = main5.map((c,i) => {
@@ -1274,7 +1269,7 @@ function renderIndex(){
   document.getElementById('new-count').textContent = `${newQueue.length}問`;
   newLink.classList.toggle('muted', newQueue.length === 0);
 
-  const reviewQueue = getReviewQueue(9999);
+  const reviewQueue = getCombinedReviewQueue(QUESTIONS.length);
   const reviewLink = document.getElementById('review-link');
   document.getElementById('review-count').textContent = `${reviewQueue.length}問`;
   reviewLink.classList.toggle('muted', reviewQueue.length === 0);
@@ -1324,7 +1319,7 @@ function openDetail(key, from){
   const actionEl = document.getElementById('detail-action');
   if(stats.total){
     const newCount = getNewQuestions(9999, key).length;
-    const reviewCount = getReviewQueue(9999, key).length;
+    const reviewCount = getCombinedReviewQueue(QUESTIONS.length, key).length;
     let html = '';
     if(newCount > 0){
       html += `<button class="btn btn-solid btn-full" onclick="startNewForCategory('${key}')">新しい問題を解く（${newCount}問）</button>`;
@@ -1420,16 +1415,9 @@ function startNewQuiz(limit){
   startQuizFromQueue(getNewQuestions(limit || 5), 'new', 'normal');
 }
 function startReview(limit, catKey){
-  const queue = getReviewQueue(limit || 10, catKey);
+  const queue = getCombinedReviewQueue(limit || 10, catKey);
   if(queue.length === 0) return;
   startQuizFromQueue(queue, 'review', 'normal');
-}
-
-function startConfirmationReview(){
-  PROGRESS = loadProgress(PROGRESS);
-  const [question] = getConfirmationReviewQuestions();
-  if(!question){ goTop(); return; }
-  startQuizFromQueue([question], 'confirm', 'confirmation');
 }
 
 function renderQuestion(){
@@ -1446,12 +1434,13 @@ function renderQuestion(){
   document.getElementById('q-back').textContent = storyExercise ? '← ストーリーへ戻る' : '← 中断する';
   document.getElementById('q-tag').textContent = q.tag;
   const entry = PROGRESS[q.id];
-  const modeBadge = document.getElementById('q-mode-badge');
-  if(currentMode === 'confirm'){
-    modeBadge.textContent = `確認復習｜${confirmationReviewStatus(entry)}`;
-  } else {
-    modeBadge.textContent = storyExercise ? '関連演習' : (currentMode === 'review' ? '復習' : '新規');
-  }
+  const saved = storyExercise ? null : getSavedQuizAnswer(q.id);
+  const confirmation = currentMode === 'review' &&
+    (saved ? saved.confirmation : confirmationReviewStatus(entry));
+  let modeLabel = currentMode === 'review' ? '復習' : '新規';
+  if(storyExercise) modeLabel = '関連演習';
+  if(confirmation) modeLabel = `確認復習｜${confirmation}`;
+  document.getElementById('q-mode-badge').textContent = modeLabel;
   document.getElementById('q-weak-badge').style.display = (entry && entry.weak) ? 'inline-block' : 'none';
   document.getElementById('q-text').textContent = q.question;
 
@@ -1469,9 +1458,8 @@ function renderQuestion(){
   document.getElementById('fb-weak-cleared').classList.remove('show');
   document.getElementById('q-next-btn').style.display = 'none';
 
-  if(storyExercise || currentMode === 'confirm') return;
+  if(storyExercise) return;
   if(!quizLegacyUncertain) saveSession();
-  const saved = getSavedQuizAnswer(q.id);
   if(saved){
     finishQuizAnswer(saved.choice, saved.feedback, saved.wasWeak);
   } else if(quizLegacyUncertain){
@@ -1515,12 +1503,7 @@ function selectChoice(i){
   if(quizAnswered || quizLegacyUncertain || storyExercise?.answered) return;
   const q = quizQueue[quizIndex];
   PROGRESS = loadProgress(PROGRESS);
-  const isConfirmation = currentMode === 'confirm';
-  if(isConfirmation && !confirmationReviewStatus(PROGRESS[q.id])){
-    startConfirmationReview();
-    return;
-  }
-  const saved = storyExercise || isConfirmation ? null : getSavedQuizAnswer(q.id);
+  const saved = storyExercise ? null : getSavedQuizAnswer(q.id);
   if(saved){
     finishQuizAnswer(saved.choice, saved.feedback, saved.wasWeak);
     return;
@@ -1528,8 +1511,10 @@ function selectChoice(i){
 
   const isCorrect = i === q.answer;
   const wasWeak = !!PROGRESS[q.id]?.weak;
-  const receipt = storyExercise || isConfirmation ? null : { id:quizSessionId, index:quizIndex, choice:i };
-  const entry = recordAnswer(q.id, isCorrect, currentMode === 'review' || isConfirmation, receipt);
+  const isReview = currentMode === 'review';
+  const confirmation = isReview ? confirmationReviewStatus(PROGRESS[q.id]) : null;
+  const receipt = storyExercise ? null : { id:quizSessionId, index:quizIndex, choice:i, confirmation };
+  const entry = recordAnswer(q.id, isCorrect, isReview, receipt);
   const note = document.getElementById('q-save-note');
   note.hidden = !!entry;
   if(!entry){
@@ -1581,18 +1566,13 @@ function finishQuizAnswer(i, entry, wasWeak){
 function showQuizNextButton(){
   const nextBtn = document.getElementById('q-next-btn');
   nextBtn.style.display = 'block';
-  if(currentMode === 'confirm'){
-    nextBtn.textContent = getConfirmationReviewQuestions().length ? '次の確認復習へ' : 'トップへ戻る';
-  } else {
-    nextBtn.textContent = storyExercise ? storyExerciseNextLabel() :
-      (quizIndex+1 < quizQueue.length ? 'つぎへ' : '結果を見る');
-  }
+  nextBtn.textContent = storyExercise ? storyExerciseNextLabel() :
+    (quizIndex+1 < quizQueue.length ? 'つぎへ' : '結果を見る');
 }
 
 function nextQuestion(){
   if(storyExercise){ advanceStoryExercise(); return; }
   if(!quizAnswered && !quizLegacyUncertain) return;
-  if(currentMode === 'confirm'){ startConfirmationReview(); return; }
   if(quizLegacyUncertain){
     quizSkipped++;
     quizSessionId = createQuizSessionId();
@@ -1622,7 +1602,7 @@ function renderResult(correct, total, fromStory){
   const overall = getOverallPct();
   document.getElementById('result-ring-num').innerHTML = `${overall}<small>%</small>`;
   document.getElementById('result-new-count').textContent = `${getNewQuestions(9999).length}問`;
-  document.getElementById('result-review-count').textContent = `${getReviewQueue(9999).length}問`;
+  document.getElementById('result-review-count').textContent = `${getCombinedReviewQueue(QUESTIONS.length).length}問`;
 
   const ratio = correct / total;
   const msg = document.getElementById('result-msg');
