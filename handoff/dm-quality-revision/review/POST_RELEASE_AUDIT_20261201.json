@@ -1,0 +1,3590 @@
+{
+  "baseline": {
+    "branch": "main",
+    "path": "index.html",
+    "blob": "977cf205638b0ce5c0d7657561569881d40c546c"
+  },
+  "status": "全268設問の設問文・選択肢に対する一次内容監査。第三者独立査読・全解説精査・難易度実測ではない。",
+  "criteria": {
+    "P1": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+    "P2": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+    "BASIC": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+    "KEEP": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+    "OFFICIAL": "公式サンプル出典表示のある問題は比較基準として維持。原典との完全照合は別工程。",
+    "P0": "設問条件に不足があり、正答の一意性が弱い。優先して修正。"
+  },
+  "summary": {
+    "A": {
+      "P0": 0,
+      "P1": 65,
+      "P2": 50,
+      "BASIC": 73,
+      "KEEP": 31,
+      "OFFICIAL": 3
+    },
+    "B": {
+      "P0": 1,
+      "P1": 25,
+      "P2": 6,
+      "BASIC": 2,
+      "KEEP": 10,
+      "OFFICIAL": 2
+    },
+    "total": {
+      "P0": 1,
+      "P1": 90,
+      "P2": 56,
+      "BASIC": 75,
+      "KEEP": 41,
+      "OFFICIAL": 5
+    },
+    "category": [
+      {
+        "category": "basics",
+        "P0": 0,
+        "P1": 6,
+        "P2": 3,
+        "BASIC": 7,
+        "KEEP": 1,
+        "OFFICIAL": 0
+      },
+      {
+        "category": "governance",
+        "P0": 0,
+        "P1": 6,
+        "P2": 3,
+        "BASIC": 5,
+        "KEEP": 2,
+        "OFFICIAL": 1
+      },
+      {
+        "category": "quality",
+        "P0": 0,
+        "P1": 7,
+        "P2": 6,
+        "BASIC": 5,
+        "KEEP": 5,
+        "OFFICIAL": 1
+      },
+      {
+        "category": "metadata",
+        "P0": 0,
+        "P1": 5,
+        "P2": 3,
+        "BASIC": 5,
+        "KEEP": 2,
+        "OFFICIAL": 1
+      },
+      {
+        "category": "platform",
+        "P0": 0,
+        "P1": 9,
+        "P2": 7,
+        "BASIC": 7,
+        "KEEP": 0,
+        "OFFICIAL": 0
+      },
+      {
+        "category": "analytics",
+        "P0": 0,
+        "P1": 5,
+        "P2": 8,
+        "BASIC": 20,
+        "KEEP": 12,
+        "OFFICIAL": 0
+      },
+      {
+        "category": "ai",
+        "P0": 0,
+        "P1": 6,
+        "P2": 3,
+        "BASIC": 7,
+        "KEEP": 2,
+        "OFFICIAL": 0
+      },
+      {
+        "category": "database",
+        "P0": 0,
+        "P1": 6,
+        "P2": 6,
+        "BASIC": 5,
+        "KEEP": 3,
+        "OFFICIAL": 0
+      },
+      {
+        "category": "security",
+        "P0": 0,
+        "P1": 4,
+        "P2": 5,
+        "BASIC": 4,
+        "KEEP": 3,
+        "OFFICIAL": 0
+      },
+      {
+        "category": "ethics",
+        "P0": 0,
+        "P1": 4,
+        "P2": 5,
+        "BASIC": 8,
+        "KEEP": 1,
+        "OFFICIAL": 0
+      },
+      {
+        "category": "content",
+        "P0": 0,
+        "P1": 7,
+        "P2": 1,
+        "BASIC": 0,
+        "KEEP": 0,
+        "OFFICIAL": 0
+      }
+    ],
+    "correctLongest": {
+      "A": 101,
+      "B": 34
+    },
+    "storyLinkedPriority": 68
+  },
+  "A": [
+    {
+      "id": "master-1",
+      "category": "basics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 16,
+        "maxWrongLength": 12,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "master-3",
+      "category": "basics",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 35,
+        "maxWrongLength": 29,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "master-4",
+      "category": "basics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 26,
+        "maxWrongLength": 26,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "master-5",
+      "category": "basics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 18,
+        "maxWrongLength": 14,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "master-7",
+      "category": "basics",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 29,
+        "maxWrongLength": 27,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "master-8",
+      "category": "basics",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 32,
+        "maxWrongLength": 33,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "master-10",
+      "category": "basics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 13,
+        "maxWrongLength": 14,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "content-2",
+      "category": "basics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 26,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "storage-3",
+      "category": "basics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 38,
+        "maxWrongLength": 28,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "basics-10",
+      "category": "basics",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 15,
+        "maxWrongLength": 13,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "basics-11",
+      "category": "basics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 26,
+        "maxWrongLength": 26,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "basics-12",
+      "category": "basics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 32,
+        "maxWrongLength": 28,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "basics-13",
+      "category": "basics",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 11,
+        "maxWrongLength": 7,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "basics-14",
+      "category": "basics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 2,
+        "maxWrongLength": 2,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "basics-15",
+      "category": "basics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 34,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "basics-16",
+      "category": "basics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 6,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a9",
+      "category": "basics",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 37,
+        "maxWrongLength": 36,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-1",
+      "category": "governance",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 9,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-2",
+      "category": "governance",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 9,
+        "maxWrongLength": 9,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-3",
+      "category": "governance",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 12,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-4",
+      "category": "governance",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "目標の引下げ・測定中止は極端。入力画面改善、教育、例外手順、監視の施策を分けて比較する。",
+      "diagnostics": {
+        "correctLength": 28,
+        "maxWrongLength": 24,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-5",
+      "category": "governance",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答3つが「だけ」「設定せず」で明白。人員・予算配分、指標設定、教育、基盤投資というそれぞれ有効な案を比較し、資源制約で最適解を選ぶ。",
+      "diagnostics": {
+        "correctLength": 31,
+        "maxWrongLength": 24,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-6",
+      "category": "governance",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 22,
+        "maxWrongLength": 22,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "governance-7",
+      "category": "governance",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 19,
+        "maxWrongLength": 20,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-8",
+      "category": "governance",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 41,
+        "maxWrongLength": 32,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "governance-9",
+      "category": "governance",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 27,
+        "maxWrongLength": 20,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-11",
+      "category": "governance",
+      "grade": "BASIC",
+      "difficulty": "hard",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-12",
+      "category": "governance",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 13,
+        "maxWrongLength": 12,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-13",
+      "category": "governance",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 18,
+        "maxWrongLength": 18,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-14",
+      "category": "governance",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 25,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "governance-15",
+      "category": "governance",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 26,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "sample-a1",
+      "category": "governance",
+      "grade": "OFFICIAL",
+      "difficulty": "hard",
+      "reason": "公式サンプル出典表示のある問題は比較基準として維持。原典との完全照合は別工程。",
+      "diagnostics": {
+        "correctLength": 78,
+        "maxWrongLength": 81,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a1",
+      "category": "governance",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 34,
+        "maxWrongLength": 20,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "format-b1",
+      "category": "governance",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-1",
+      "category": "quality",
+      "grade": "KEEP",
+      "difficulty": "hard",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 18,
+        "maxWrongLength": 19,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-2",
+      "category": "quality",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 18,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-3",
+      "category": "quality",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 14,
+        "maxWrongLength": 14,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-4",
+      "category": "quality",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 15,
+        "maxWrongLength": 15,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "quality-5",
+      "category": "quality",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 22,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-6",
+      "category": "quality",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-7",
+      "category": "quality",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答がログイン回数・総行数・画像容量で配送品質と無関係。住所の一致率・形式適合率・記入率・更新率を比較する。",
+      "diagnostics": {
+        "correctLength": 13,
+        "maxWrongLength": 12,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "quality-8",
+      "category": "quality",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 25,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-9",
+      "category": "quality",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 31,
+        "maxWrongLength": 20,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "quality-10",
+      "category": "quality",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "原票で正しいと確定した後に削除・平均補完する誤答が露骨。原データの保持と分析上の外れ値処理を区別する。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 21,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "master-2",
+      "category": "quality",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 22,
+        "maxWrongLength": 16,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "master-6",
+      "category": "quality",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 27,
+        "maxWrongLength": 19,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "master-9",
+      "category": "quality",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 29,
+        "maxWrongLength": 23,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "quality-14",
+      "category": "quality",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-15",
+      "category": "quality",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-16",
+      "category": "quality",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-17",
+      "category": "quality",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 28,
+        "maxWrongLength": 21,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "quality-18",
+      "category": "quality",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 29,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "sample-a2",
+      "category": "quality",
+      "grade": "OFFICIAL",
+      "difficulty": "hard",
+      "reason": "公式サンプル出典表示のある問題は比較基準として維持。原典との完全照合は別工程。",
+      "diagnostics": {
+        "correctLength": 1,
+        "maxWrongLength": 12,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a2",
+      "category": "quality",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "format-b2",
+      "category": "quality",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 32,
+        "maxWrongLength": 25,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-01",
+      "category": "quality",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 31,
+        "maxWrongLength": 22,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-02",
+      "category": "quality",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-19",
+      "category": "quality",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 11,
+        "maxWrongLength": 11,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "metadata-1",
+      "category": "metadata",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 20,
+        "maxWrongLength": 16,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-2",
+      "category": "metadata",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 17,
+        "maxWrongLength": 15,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-3",
+      "category": "metadata",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "未管理ファイル・口頭・上書きがすべて不適切。定義の発効日・旧版再現・更新責任を組み合わせた選択肢にする。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 22,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-4",
+      "category": "metadata",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "優先対象の合計が20件と一致し、他案が弱い。リスク・影響・整備工数に差を設けて選択を迫る。",
+      "diagnostics": {
+        "correctLength": 33,
+        "maxWrongLength": 29,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-5",
+      "category": "metadata",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 15,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-6",
+      "category": "metadata",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "人事表は明らかに無関係。下流候補を近い粒度・経路に置き換える。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 11,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-7",
+      "category": "metadata",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 19,
+        "maxWrongLength": 18,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "metadata-8",
+      "category": "metadata",
+      "grade": "KEEP",
+      "difficulty": "hard",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 13,
+        "maxWrongLength": 13,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "metadata-9",
+      "category": "metadata",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 24,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-10",
+      "category": "metadata",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 25,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-11",
+      "category": "metadata",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 13,
+        "maxWrongLength": 11,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-12",
+      "category": "metadata",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 5,
+        "maxWrongLength": 12,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "metadata-13",
+      "category": "metadata",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 10,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "sample-a3",
+      "category": "metadata",
+      "grade": "OFFICIAL",
+      "difficulty": "hard",
+      "reason": "公式サンプル出典表示のある問題は比較基準として維持。原典との完全照合は別工程。",
+      "diagnostics": {
+        "correctLength": 73,
+        "maxWrongLength": 73,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a3",
+      "category": "metadata",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "gap-a-03",
+      "category": "metadata",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 10,
+        "maxWrongLength": 7,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "architecture-9",
+      "category": "platform",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 29,
+        "maxWrongLength": 27,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-1",
+      "category": "platform",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 14,
+        "maxWrongLength": 14,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-3",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 34,
+        "maxWrongLength": 28,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-4",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 35,
+        "maxWrongLength": 24,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-5",
+      "category": "platform",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 25,
+        "maxWrongLength": 25,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-6",
+      "category": "platform",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 11,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-7",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "合算と最大店舗の採用は弱い誤答。具体的な売上・原価を示し、単純平均・売上加重平均・計算分母を比較する。",
+      "diagnostics": {
+        "correctLength": 29,
+        "maxWrongLength": 22,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-8",
+      "category": "platform",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 29,
+        "maxWrongLength": 23,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "warehouse-9",
+      "category": "platform",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 14,
+        "maxWrongLength": 17,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "warehouse-10",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 30,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "integration-1",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "画面統一・バックアップ・並べ替えでは目的を満たせない。結合キー候補と粒度、欠損時の方針を比較する。",
+      "diagnostics": {
+        "correctLength": 34,
+        "maxWrongLength": 22,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "integration-2",
+      "category": "platform",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 11,
+        "maxWrongLength": 10,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "integration-3",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 36,
+        "maxWrongLength": 32,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "integration-4",
+      "category": "platform",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 11,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "integration-5",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 47,
+        "maxWrongLength": 39,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "integration-8",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "integration-10",
+      "category": "platform",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "platform-22",
+      "category": "platform",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "platform-23",
+      "category": "platform",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 9,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "platform-24",
+      "category": "platform",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 9,
+        "maxWrongLength": 17,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "platform-25",
+      "category": "platform",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 17,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "platform-26",
+      "category": "platform",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 21,
+        "maxWrongLength": 19,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a6",
+      "category": "platform",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 40,
+        "maxWrongLength": 34,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "governance-10",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 4,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "warehouse-2",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 5,
+        "maxWrongLength": 16,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "integration-6",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 18,
+        "maxWrongLength": 28,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "integration-7",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 8,
+        "maxWrongLength": 10,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "integration-9",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 22,
+        "maxWrongLength": 23,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "analytics-1",
+      "category": "analytics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 45,
+        "maxWrongLength": 41,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-2",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 20,
+        "maxWrongLength": 21,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-3",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 24,
+        "maxWrongLength": 24,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-4",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 23,
+        "maxWrongLength": 25,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-5",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 12,
+        "maxWrongLength": 24,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-6",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "hard",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-7",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-8",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 5,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-9",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "hard",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 7,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-10",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-11",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "予測式を問う基礎問題として維持候補。ただし広告費の因果効果を推定できると誤解させないよう解説確認。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 7,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-12",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-13",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 7,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-14",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 35,
+        "maxWrongLength": 36,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-15",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 28,
+        "maxWrongLength": 28,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-16",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "分布の形を識別する基礎。実データの身長・体重が常に正規分布とは限らないことに注意。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-17",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 32,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-18",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-19",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 8,
+        "maxWrongLength": 7,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-20",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "hard",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 30,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "analytics-21",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "hard",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 9,
+        "maxWrongLength": 9,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a7",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 50,
+        "maxWrongLength": 47,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "architecture-7",
+      "category": "analytics",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "content-8",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 9,
+        "maxWrongLength": 10,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-04",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 4,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-05",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 4,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-06",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-07",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 5,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-08",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 15,
+        "maxWrongLength": 14,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-09",
+      "category": "analytics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 27,
+        "maxWrongLength": 29,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-10",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-11",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-12",
+      "category": "analytics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-14",
+      "category": "analytics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 34,
+        "maxWrongLength": 28,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-20",
+      "category": "analytics",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 41,
+        "maxWrongLength": 29,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-21",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-22",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 21,
+        "maxWrongLength": 19,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-23",
+      "category": "analytics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 11,
+        "maxWrongLength": 11,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-24",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 21,
+        "maxWrongLength": 11,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-25",
+      "category": "analytics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 22,
+        "maxWrongLength": 18,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "ai-1",
+      "category": "ai",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 11,
+        "maxWrongLength": 23,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-2",
+      "category": "ai",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 26,
+        "maxWrongLength": 21,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-3",
+      "category": "ai",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-4",
+      "category": "ai",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 13,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-5",
+      "category": "ai",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 11,
+        "maxWrongLength": 10,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-6",
+      "category": "ai",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 40,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-7",
+      "category": "ai",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 37,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-8",
+      "category": "ai",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 44,
+        "maxWrongLength": 51,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-9",
+      "category": "ai",
+      "grade": "KEEP",
+      "difficulty": "hard",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 23,
+        "maxWrongLength": 30,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-10",
+      "category": "ai",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "多数決と見出し変更が露骨。元資料、追加資料、対象範囲を変更して使う案、推定案の条件を比較する。",
+      "diagnostics": {
+        "correctLength": 50,
+        "maxWrongLength": 36,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-11",
+      "category": "ai",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 4,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-12",
+      "category": "ai",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 45,
+        "maxWrongLength": 39,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ai-13",
+      "category": "ai",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 36,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a4",
+      "category": "ai",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-b4",
+      "category": "ai",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 49,
+        "maxWrongLength": 41,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "gap-a-13",
+      "category": "ai",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 6,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-26",
+      "category": "ai",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 27,
+        "maxWrongLength": 27,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-28",
+      "category": "ai",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 41,
+        "maxWrongLength": 36,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "architecture-1",
+      "category": "database",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 38,
+        "maxWrongLength": 28,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "architecture-2",
+      "category": "database",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 34,
+        "maxWrongLength": 38,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "architecture-3",
+      "category": "database",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 42,
+        "maxWrongLength": 39,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "architecture-4",
+      "category": "database",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 12,
+        "maxWrongLength": 10,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "architecture-5",
+      "category": "database",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 12,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "architecture-8",
+      "category": "database",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 41,
+        "maxWrongLength": 33,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "architecture-10",
+      "category": "database",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 34,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "modeling-1",
+      "category": "database",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 29,
+        "maxWrongLength": 25,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "modeling-2",
+      "category": "database",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "modeling-3",
+      "category": "database",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 40,
+        "maxWrongLength": 30,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "modeling-4",
+      "category": "database",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 41,
+        "maxWrongLength": 35,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "modeling-5",
+      "category": "database",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 30,
+        "maxWrongLength": 24,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "modeling-6",
+      "category": "database",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 44,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "modeling-7",
+      "category": "database",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 14,
+        "maxWrongLength": 17,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "modeling-8",
+      "category": "database",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 9,
+        "maxWrongLength": 9,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "modeling-9",
+      "category": "database",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 33,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "modeling-10",
+      "category": "database",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 14,
+        "maxWrongLength": 14,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "database-19",
+      "category": "database",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 8,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "database-20",
+      "category": "database",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 7,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a10",
+      "category": "database",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 41,
+        "maxWrongLength": 39,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-1",
+      "category": "security",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 18,
+        "maxWrongLength": 17,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-2",
+      "category": "security",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 40,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "security-3",
+      "category": "security",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-4",
+      "category": "security",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 17,
+        "maxWrongLength": 17,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "security-6",
+      "category": "security",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 44,
+        "maxWrongLength": 36,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-7",
+      "category": "security",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 40,
+        "maxWrongLength": 35,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "security-8",
+      "category": "security",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 17,
+        "maxWrongLength": 17,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "security-9",
+      "category": "security",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 37,
+        "maxWrongLength": 35,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-10",
+      "category": "security",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 7,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "storage-9",
+      "category": "security",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 36,
+        "maxWrongLength": 35,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-11",
+      "category": "security",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-12",
+      "category": "security",
+      "grade": "KEEP",
+      "difficulty": "hard",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 4,
+        "maxWrongLength": 4,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "security-13",
+      "category": "security",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 39,
+        "maxWrongLength": 35,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-a8",
+      "category": "security",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 3,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "format-b3",
+      "category": "security",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "gap-a-18",
+      "category": "security",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 2,
+        "maxWrongLength": 2,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "security-5",
+      "category": "ethics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 46,
+        "maxWrongLength": 36,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-2",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 8,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-3",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 8,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-4",
+      "category": "ethics",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 42,
+        "maxWrongLength": 31,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-5",
+      "category": "ethics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 33,
+        "maxWrongLength": 27,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-6",
+      "category": "ethics",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 27,
+        "maxWrongLength": 25,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-7",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "hard",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 7,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-8",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "easy",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 5,
+        "maxWrongLength": 9,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-9",
+      "category": "ethics",
+      "grade": "P2",
+      "difficulty": "normal",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 46,
+        "maxWrongLength": 40,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-10",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 8,
+        "maxWrongLength": 9,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-11",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 7,
+        "maxWrongLength": 7,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-12",
+      "category": "ethics",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "正解だけが複数の妥当な対策を含む。公平性評価、閾値調整、再学習、人間レビューの役割を比較する。",
+      "diagnostics": {
+        "correctLength": 38,
+        "maxWrongLength": 33,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "ethics-13",
+      "category": "ethics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 35,
+        "maxWrongLength": 38,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "format-a5",
+      "category": "ethics",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 3,
+        "maxWrongLength": 5,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "gap-a-15",
+      "category": "ethics",
+      "grade": "KEEP",
+      "difficulty": "normal",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLength": 16,
+        "maxWrongLength": 16,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-16",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 8,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-17",
+      "category": "ethics",
+      "grade": "BASIC",
+      "difficulty": "normal",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLength": 6,
+        "maxWrongLength": 8,
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "gap-a-27",
+      "category": "ethics",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "正解だけが長く具体的で、誤答の必ず・法的分類が露骨。マスキング・秘匿化・匿名化の組合せを同じ書式にする。",
+      "diagnostics": {
+        "correctLength": 54,
+        "maxWrongLength": 34,
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "content-1",
+      "category": "content",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "v2を現行と本文で明示し、誤答は承認を無視する案。適用日時をまたぐ版の選択や遡及参照にする。",
+      "diagnostics": {
+        "correctLength": 31,
+        "maxWrongLength": 31,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "content-3",
+      "category": "content",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 38,
+        "maxWrongLength": 37,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "content-4",
+      "category": "content",
+      "grade": "P1",
+      "difficulty": "hard",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 37,
+        "maxWrongLength": 28,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "content-5",
+      "category": "content",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 35,
+        "maxWrongLength": 32,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "content-6",
+      "category": "content",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "content-1・case-12と近い版管理。改訂前後の承認取消や過去監査という別条件を使う。",
+      "diagnostics": {
+        "correctLength": 43,
+        "maxWrongLength": 30,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "content-7",
+      "category": "content",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 40,
+        "maxWrongLength": 37,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "content-9",
+      "category": "content",
+      "grade": "P1",
+      "difficulty": "normal",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLength": 35,
+        "maxWrongLength": 35,
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "content-10",
+      "category": "content",
+      "grade": "P2",
+      "difficulty": "hard",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLength": 37,
+        "maxWrongLength": 22,
+        "correctLongest": true
+      },
+      "storyLinked": true
+    }
+  ],
+  "B": [
+    {
+      "id": "case-1:1",
+      "caseId": "case-1",
+      "sub": 1,
+      "category": "governance",
+      "grade": "P2",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-1:2",
+      "caseId": "case-1",
+      "sub": 2,
+      "category": "governance",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-2:1",
+      "caseId": "case-2",
+      "sub": 1,
+      "category": "quality",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-2:2",
+      "caseId": "case-2",
+      "sub": 2,
+      "category": "quality",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-3:1",
+      "caseId": "case-3",
+      "sub": 1,
+      "category": "platform",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-3:2",
+      "caseId": "case-3",
+      "sub": 2,
+      "category": "platform",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-4:1",
+      "caseId": "case-4",
+      "sub": 1,
+      "category": "analytics",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-4:2",
+      "caseId": "case-4",
+      "sub": 2,
+      "category": "analytics",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-5:1",
+      "caseId": "case-5",
+      "sub": 1,
+      "category": "analytics",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-5:2",
+      "caseId": "case-5",
+      "sub": 2,
+      "category": "analytics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-6:1",
+      "caseId": "case-6",
+      "sub": 1,
+      "category": "basics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-6:2",
+      "caseId": "case-6",
+      "sub": 2,
+      "category": "basics",
+      "grade": "P1",
+      "reason": "正答だけに目的・条件・成果・限界が全て含まれ、他は明らかな欠落。利用場面に応じた共有内容の優先順位を問う。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-7:1",
+      "caseId": "case-7",
+      "sub": 1,
+      "category": "ai",
+      "grade": "P2",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-7:2",
+      "caseId": "case-7",
+      "sub": 2,
+      "category": "ai",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-8:1",
+      "caseId": "case-8",
+      "sub": 1,
+      "category": "ethics",
+      "grade": "P2",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-8:2",
+      "caseId": "case-8",
+      "sub": 2,
+      "category": "ethics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-9:1",
+      "caseId": "case-9",
+      "sub": 1,
+      "category": "governance",
+      "grade": "BASIC",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-9:2",
+      "caseId": "case-9",
+      "sub": 2,
+      "category": "governance",
+      "grade": "P2",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-10:1",
+      "caseId": "case-10",
+      "sub": 1,
+      "category": "analytics",
+      "grade": "P2",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-10:2",
+      "caseId": "case-10",
+      "sub": 2,
+      "category": "analytics",
+      "grade": "KEEP",
+      "reason": "費用・準備期間・期待効果の3条件を比較する良問。選択肢は案名だけでもよい。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-11:1",
+      "caseId": "case-11",
+      "sub": 1,
+      "category": "ai",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-11:2",
+      "caseId": "case-11",
+      "sub": 2,
+      "category": "ai",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-12:1",
+      "caseId": "case-12",
+      "sub": 1,
+      "category": "content",
+      "grade": "BASIC",
+      "reason": "用語・基本概念の識別として残せる。意図した基礎難易度として扱う。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-12:2",
+      "caseId": "case-12",
+      "sub": 2,
+      "category": "content",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-13:1",
+      "caseId": "case-13",
+      "sub": 1,
+      "category": "basics",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-13:2",
+      "caseId": "case-13",
+      "sub": 2,
+      "category": "basics",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-14:1",
+      "caseId": "case-14",
+      "sub": 1,
+      "category": "analytics",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-14:2",
+      "caseId": "case-14",
+      "sub": 2,
+      "category": "analytics",
+      "grade": "P1",
+      "reason": "効果断定の誤答が多い。対照群の前後差、割付け、競合閉店を踏まえて何を追加検証すべきか比較する。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-15:1",
+      "caseId": "case-15",
+      "sub": 1,
+      "category": "governance",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-15:2",
+      "caseId": "case-15",
+      "sub": 2,
+      "category": "governance",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-16:1",
+      "caseId": "case-16",
+      "sub": 1,
+      "category": "basics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-16:2",
+      "caseId": "case-16",
+      "sub": 2,
+      "category": "basics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-17:1",
+      "caseId": "case-17",
+      "sub": 1,
+      "category": "ai",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-17:2",
+      "caseId": "case-17",
+      "sub": 2,
+      "category": "ai",
+      "grade": "P0",
+      "reason": "2週間以内に試行できることが条件だが表は準備期間しか示さない。Cが条件を満たすとは確定できない。承認待ちも含む試行完了までの期間を表で示す。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-18:1",
+      "caseId": "case-18",
+      "sub": 1,
+      "category": "analytics",
+      "grade": "KEEP",
+      "reason": "計算・概念の組合せ・近接概念の識別が必要。今回の消去法監査では優先改修対象外。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-18:2",
+      "caseId": "case-18",
+      "sub": 2,
+      "category": "analytics",
+      "grade": "KEEP",
+      "reason": "削減相当額と成功条件を同時に確認する良問。初期費用未計上と実際の人件費削減とは異なる点を維持。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-s1:1",
+      "caseId": "case-s1",
+      "sub": 1,
+      "category": "governance",
+      "grade": "OFFICIAL",
+      "reason": "公式サンプル出典表示のある問題は比較基準として維持。原典との完全照合は別工程。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "case-s2:1",
+      "caseId": "case-s2",
+      "sub": 1,
+      "category": "quality",
+      "grade": "OFFICIAL",
+      "reason": "公式サンプル出典表示のある問題は比較基準として維持。原典との完全照合は別工程。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-f1:1",
+      "caseId": "case-f1",
+      "sub": 1,
+      "category": "quality",
+      "grade": "P2",
+      "reason": "本文の条件照合で解けるが、応用としては選択肢の競合が弱い。難易度の再評価・条件の工夫を推奨。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-f2:1",
+      "caseId": "case-f2",
+      "sub": 1,
+      "category": "analytics",
+      "grade": "P1",
+      "reason": "Bだけが予算・準備期間を満たし、aも断定を避けるものが一つ。AまたはCも実行可能にして安定性・交絡・比較設計を選ばせる。",
+      "diagnostics": {
+        "correctLongest": false
+      },
+      "storyLinked": true
+    },
+    {
+      "id": "case-gap-01:1",
+      "caseId": "case-gap-01",
+      "sub": 1,
+      "category": "security",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "case-gap-01:2",
+      "caseId": "case-gap-01",
+      "sub": 2,
+      "category": "security",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "case-gap-02:1",
+      "caseId": "case-gap-02",
+      "sub": 1,
+      "category": "ethics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "case-gap-02:2",
+      "caseId": "case-gap-02",
+      "sub": 2,
+      "category": "ethics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "case-gap-03:1",
+      "caseId": "case-gap-03",
+      "sub": 1,
+      "category": "analytics",
+      "grade": "P1",
+      "reason": "無権限・保存期限を待つなどの誤答が露骨。利用可能な代替資料、取得コスト、粒度を具体的に比較する。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": false
+    },
+    {
+      "id": "case-gap-03:2",
+      "caseId": "case-gap-03",
+      "sub": 2,
+      "category": "analytics",
+      "grade": "P1",
+      "reason": "誤答の露骨な否定・無関係な施策・正解だけが網羅的など、消去法で解きやすい。誤答の再設計を優先。",
+      "diagnostics": {
+        "correctLongest": true
+      },
+      "storyLinked": false
+    }
+  ]
+}
