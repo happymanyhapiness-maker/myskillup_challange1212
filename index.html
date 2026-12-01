@@ -293,7 +293,7 @@
   .story-mission-feedback.is-correct{background:#E7EFE7;color:#355740;border:1px solid #9AB19B}
   .story-mission-feedback.is-incorrect{background:#F5E8E5;color:#7A403B;border:1px solid #C99E98}
   .story-mission-reveal[hidden],.story-mission-feedback[hidden]{display:none}
-  .story-mission-reveal{margin:18px 0 22px;padding:0 8px 0 0;border:0}
+  .story-mission-reveal{margin:18px 0 22px;padding:0;border:0}
   .story-mission .btn{margin-top:12px;min-height:48px}
   @media(max-width:480px){.story-mission{padding:16px 13px;margin:22px 0}.story-mission-option{min-height:54px;padding:14px 12px}}
   .story-dialogue strong{display:block;color:#9B765B;font-size:12px;margin-bottom:3px}
@@ -2479,7 +2479,7 @@ function openStory(id, returnToPractice = false){
       });
       const revealFragment=document.createDocumentFragment();
       const reveal=storyElement('div',undefined,'story-mission-reveal'); reveal.hidden=true;
-      area.append(heading,prompt,options,submit,feedback,retry,reveal);
+      area.append(heading,prompt,options,submit,feedback,retry);
       const missionState={id:block.id,area,fragment:revealFragment,reveal};
       activeMission=missionState;
       submit.addEventListener('click',()=>{
@@ -2500,7 +2500,8 @@ function openStory(id, returnToPractice = false){
         missionState.reveal.hidden=true;
       });
       area.dataset.missionId=block.id;
-      body.append(area);
+      reveal.dataset.missionRevealFor=block.id;
+      body.append(area,reveal);
       return;
     }
     if(activeMission){
