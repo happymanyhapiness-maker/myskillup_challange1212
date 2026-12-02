@@ -108,6 +108,34 @@
   .index-num{ font-family:'Shippori Mincho',serif; font-size:12px; color:#B08A6C; width:18px; }
   .index-block{ width: 13px; height:13px; border-radius:3px; flex-shrink:0; }
   .index-name{ font-size:13px; font-weight:700; flex:1; }
+  .index-row-button{ width:100%; background:none; border:0; border-top:1px solid #DCD5C9; color:inherit; font:inherit; text-align:left; }
+  .index-meters{ display:grid; gap:4px; min-width:95px; }
+  .index-meter{ display:grid; grid-template-columns:28px minmax(12px,1fr) 34px; gap:4px; align-items:center; font-size:10px; color:#5C5764; }
+  .index-meter .index-track{ width:100%; }
+  .index-meter b{ text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+  .index-meter .index-fill{ background:#B08A6C; }
+  .index-meter + .index-meter .index-fill{ background:#2E2B33; }
+  .index-row-button .index-name{ min-width:0; overflow-wrap:anywhere; }
+  .report-entry{ margin-top:18px; }
+  .report-section{ margin:26px 0; }
+  .report-section h2{ margin:0 0 10px; font-family:'Shippori Mincho',serif; font-size:18px; }
+  .report-summary{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; border-block:1px solid #DCD5C9; padding:14px 0; }
+  .report-summary div{ min-width:0; }
+  .report-summary dt,.report-note,.report-list time{ color:#5C5764; font-size:12px; }
+  .report-summary dd{ margin:4px 0 0; font-weight:700; font-size:20px; font-variant-numeric:tabular-nums; }
+  .report-list{ list-style:none; padding:0; margin:0; }
+  .report-list li{ padding:10px 0; border-bottom:1px solid #DCD5C9; overflow-wrap:anywhere; font-size:13px; }
+  .report-list b,.report-list time{ display:block; }
+  .report-level{ display:grid; grid-template-columns:75px minmax(12px,1fr) 94px; align-items:center; gap:8px; }
+  .report-level .index-track{ width:100%; }
+  .report-level .index-fill{ background:#B08A6C; }
+  .report-level span:last-child{ text-align:right; font-variant-numeric:tabular-nums; }
+  .report-category{ border-top:1px solid #DCD5C9; padding:10px 0; }
+  .report-category summary{ cursor:pointer; font-size:14px; font-weight:700; }
+  .report-category .index-meters{ margin:7px 0 0 14px; max-width:260px; }
+  .report-category summary > .report-note{ display:block; margin:6px 0 0 14px; font-weight:400; }
+  .report-question-summary{ display:flex; flex-wrap:wrap; gap:3px 12px; margin-top:4px; color:#5C5764; }
+  @media (max-width:375px){ .index-row-button{ gap:8px; } }
   .index-track{ width:56px; height:4px; border-radius:999px; background:#E4DED2; overflow:hidden; }
   .index-fill{ height:100%; }
   .index-pct{ font-family:'Shippori Mincho',serif; font-size:12.5px; color:#7A7480; width:32px; text-align:right; }
@@ -389,12 +417,14 @@
       </div>
     </div>
 
-    <div class="sec-label">分野別の習得率 <span>主要5分野</span></div>
+    <div class="sec-label">分野別の学習状況 <span>主要5分野</span></div>
     <div id="index-list"></div>
     <div class="see-all-row" style="display:flex; gap:20px; justify-content:center; padding-top:12px;">
       <div class="see-all" style="padding:0;" onclick="showAllCategories()">全分野を見る →</div>
       <div class="see-all" style="padding:0;" onclick="showGlossary('top')">用語集を見る →</div>
     </div>
+
+    <button class="btn btn-outline btn-full report-entry" type="button" onclick="showStudyReport()">学習カルテを見る</button>
 
     <div class="mock-card" style="margin-top:34px;">
       <div class="mock-card-eyebrow">MOCK EXAM</div>
@@ -414,6 +444,33 @@
       <div class="mock-card-desc">実際の企業を想定した長文のシナリオから、複数の設問に答える形式です。四択とは違う「現場で考える力」を試せます。</div>
       <button class="btn btn-outline btn-full" onclick="showCaseList()">ケース問題を見る</button>
     </div>
+  </section>
+
+  <section class="screen" id="screen-study-report" aria-labelledby="study-report-title">
+    <button class="back-link" type="button" onclick="goTop()">← トップへ戻る</button>
+    <h1 class="all-cat-title" id="study-report-title" tabindex="-1">学習カルテ</h1>
+    <section class="report-section" aria-labelledby="report-overall-title">
+      <h2 id="report-overall-title">全体の学習状況</h2>
+      <dl class="report-summary" id="report-overall"></dl>
+    </section>
+    <section class="report-section" aria-labelledby="report-level-title">
+      <h2 id="report-level-title">習得レベルの内訳</h2>
+      <ul class="report-list" id="report-levels"></ul>
+    </section>
+    <section class="report-section" aria-labelledby="report-categories-title">
+      <h2 id="report-categories-title">分野別・問題別の学習状況</h2>
+      <p class="report-note">分野名を開くと、問題ごとの正誤回数・習得レベル・次回復習日を確認できます。</p>
+      <div id="report-categories"></div>
+    </section>
+    <section class="report-section" aria-labelledby="report-free-title">
+      <h2 id="report-free-title">自由復習の学習実績</h2>
+      <dl class="report-summary" id="report-free"></dl>
+    </section>
+    <section class="report-section" aria-labelledby="report-history-title">
+      <h2 id="report-history-title">最近の学習履歴</h2>
+      <p class="report-note">学習カルテの追加後に記録した学習を、新しい順に最大30件表示します。</p>
+      <ul class="report-list" id="report-history"></ul>
+    </section>
   </section>
 
   <!-- ============ 分野一覧 ============ -->
@@ -968,6 +1025,23 @@ const ACTIVE_CATEGORIES = CATEGORIES.filter(c => QUESTIONS.some(q => q.category 
    値: { [questionId]: { correctStreak, correctCount, wrongCount, lastAnsweredAt, nextReviewAt, mastered } }
 ============================================================ */
 const STORAGE_KEY = 'dm-study-progress';
+const STUDY_ACTIVITY_KEY = 'dm-study-activity-v1';
+const RECENT_ACTIVITY_LIMIT = 30;
+
+function loadStudyActivity(){
+  try{
+    const activity = JSON.parse(appStorage.getItem(STUDY_ACTIVITY_KEY) || '[]');
+    return Array.isArray(activity) ? activity : [];
+  }catch(e){ return []; }
+}
+
+function recordStudyActivity(mode, { questionId, storyId, caseId, correct, total } = {}){
+  const event = { mode, questionId, storyId, caseId, correct, total, at:Date.now() };
+  try{
+    const activity = loadStudyActivity();
+    appStorage.setItem(STUDY_ACTIVITY_KEY, JSON.stringify([event, ...activity].slice(0, RECENT_ACTIVITY_LIMIT)));
+  }catch(e){}
+}
 const DAY = 24 * 60 * 60 * 1000;
 const JST_OFFSET = 9 * 60 * 60 * 1000;
 const MASTERY_INTERVALS = [1, 3, 7, 30];
@@ -1370,7 +1444,7 @@ function dailyReview(){
 }
 
 function getCategoryStats(catKey){
-  const qs = QUESTIONS.filter(q => q.category === catKey);
+  const qs = catKey ? QUESTIONS.filter(q => q.category === catKey) : QUESTIONS;
   const total = qs.length;
   let seen = 0, mastered = 0, correct = 0, wrong = 0, waiting = 0;
   const now = Date.now();
@@ -1419,20 +1493,7 @@ function buildGlossary(catFilter){
    TOP：分野インデックス・ダッシュボード描画
 ============================================================ */
 function renderIndex(){
-  const el = document.getElementById('index-list');
-  const main5 = ACTIVE_CATEGORIES.slice(0,5);
-  el.innerHTML = main5.map((c,i) => {
-    const stats = getCategoryStats(c.key);
-    return `
-    <div class="index-row" onclick="openDetail('${c.key}','top')">
-      <div class="index-num">0${i+1}</div>
-      <div class="index-block" style="background:${c.color};"></div>
-      <div class="index-name">${c.name}</div>
-      <div class="index-track"><div class="index-fill" style="width:${stats.pct}%; background:${c.color};"></div></div>
-      <div class="index-pct">${stats.pct}%</div>
-      <div class="index-arrow">›</div>
-    </div>`;
-  }).join('');
+  renderCategoryIndex('index-list', ACTIVE_CATEGORIES.slice(0,5), 'top');
 
   const overall = getOverallPct();
   document.getElementById('top-ring-num').innerHTML = `${overall}<small>%</small>`;
@@ -1464,20 +1525,114 @@ function renderIndex(){
     new Date().toLocaleDateString('ja-JP', { year:'numeric', month:'2-digit', day:'2-digit', weekday:'short' });
 }
 
+function categoryMeters(stats){
+  return `<span class="index-meters">${[['進捗',stats.progressPct],['習得',stats.pct]].map(([label,pct]) => `
+    <span class="index-meter"><span>${label}</span>
+      <span class="index-track" aria-hidden="true"><span class="index-fill" style="display:block;width:${pct}%"></span></span>
+      <b>${pct}%</b>
+    </span>`).join('')}</span>`;
+}
+
+function renderCategoryIndex(id, categories, from){
+  document.getElementById(id).innerHTML = categories.map((c,i) => `
+    <button type="button" class="index-row index-row-button" onclick="openDetail('${c.key}','${from}')">
+      <span class="index-num" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+      <span class="index-block" style="background:${c.color};" aria-hidden="true"></span>
+      <span class="index-name">${trialEscape(c.name)}</span>
+      ${categoryMeters(getCategoryStats(c.key))}
+      <span class="index-arrow" aria-hidden="true">›</span>
+    </button>`).join('');
+}
+
 function renderAllCategories(){
-  const el = document.getElementById('all-index-list');
-  el.innerHTML = ACTIVE_CATEGORIES.map((c,i) => {
-    const stats = getCategoryStats(c.key);
-    return `
-    <div class="index-row" onclick="openDetail('${c.key}','all')">
-      <div class="index-num">${String(i+1).padStart(2,'0')}</div>
-      <div class="index-block" style="background:${c.color};"></div>
-      <div class="index-name">${c.name}</div>
-      <div class="index-track"><div class="index-fill" style="width:${stats.pct}%; background:${c.color};"></div></div>
-      <div class="index-pct">${stats.pct}%</div>
-      <div class="index-arrow">›</div>
-    </div>`;
+  renderCategoryIndex('all-index-list', ACTIVE_CATEGORIES, 'all');
+}
+
+const STUDY_ACTIVITY_LABELS = {
+  new:'初回学習', pick:'日替わり問題', review:'通常復習', confirmation:'確認復習',
+  free:'自由復習', storyQuestion:'ストーリー関連演習', storyCase:'ストーリー関連ケース',
+  storyCheck:'ストーリー確認問題', mission:'読者参加ミッション', storyRead:'ストーリー読了',
+  mock:'模擬試験', case:'ケース問題'
+};
+const reportDate = new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', dateStyle:'medium' });
+const reportTime = new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', dateStyle:'short', timeStyle:'short' });
+
+function reportDateText(timestamp, formatter = reportDate){
+  const date = new Date(timestamp);
+  return Number.isFinite(timestamp) && Number.isFinite(date.getTime()) ? formatter.format(date) : '—';
+}
+
+function renderReportSummary(id, metrics){
+  document.getElementById(id).innerHTML = metrics.map(([label,value]) =>
+    `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+}
+
+function showStudyReport(){
+  PROGRESS = loadProgress(PROGRESS);
+  const stats = getCategoryStats();
+  renderReportSummary('report-overall', [
+    ['学習進捗率', `${stats.progressPct}%`],
+    ['累計正答率', stats.accuracyPct === null ? '—' : `${stats.accuracyPct}%`],
+    ['習得率', `${stats.pct}%`]
+  ]);
+
+  const levels = new Map([['未学習',0], ...MASTERY_LABELS.map((_,level) => [`Lv.${level}`,0]), ['レベル未確定',0]]);
+  let freeCorrect = 0, freeWrong = 0, freeQuestions = 0;
+  for(const question of QUESTIONS){
+    const entry = PROGRESS[question.id];
+    const level = masteryLevel(entry);
+    const label = !entry?.seen ? '未学習' : level === null ? 'レベル未確定' : `Lv.${level}`;
+    levels.set(label, levels.get(label) + 1);
+    const practice = entry?.freePractice;
+    if(practice && (practice.correctCount || practice.wrongCount)){
+      freeQuestions++;
+      freeCorrect += practice.correctCount || 0;
+      freeWrong += practice.wrongCount || 0;
+    }
+  }
+  document.getElementById('report-levels').innerHTML = [...levels].filter(([label,count]) => label !== 'レベル未確定' || count)
+    .map(([label,count]) => {
+      const pct = stats.total ? Math.round(100 * count / stats.total) : 0;
+      return `<li class="report-level"><span>${label}</span>
+        <span class="index-track" aria-hidden="true"><span class="index-fill" style="display:block;width:${pct}%"></span></span>
+        <span>${count}問（${pct}%）</span></li>`;
+    }).join('');
+
+  document.getElementById('report-categories').innerHTML = CATEGORIES.map(category => {
+    const categoryStats = getCategoryStats(category.key);
+    const rows = QUESTIONS.filter(question => question.category === category.key).map(question => {
+      const entry = PROGRESS[question.id];
+      const level = masteryLevel(entry);
+      const label = !entry?.seen ? '未学習' : level === null ? 'レベル未確定' : `Lv.${level} ${MASTERY_LABELS[level]}`;
+      return `<li><b>${trialEscape(question.question)}</b><div class="report-question-summary">
+        <span>${label}</span><span>正解 ${entry?.correctCount || 0}回</span><span>不正解 ${entry?.wrongCount || 0}回</span>
+        <span>次回復習日 ${reportDateText(entry?.nextReviewAt)}</span>
+      </div></li>`;
+    }).join('');
+    return `<details class="report-category"><summary>${trialEscape(category.name)}（${categoryStats.total}問）
+      ${categoryMeters(categoryStats)}<span class="report-note">累計正答率 ${categoryStats.accuracyPct === null ? '—' : categoryStats.accuracyPct + '%'} ／ 復習待ち ${categoryStats.waiting}問</span>
+      </summary><ul class="report-list">${rows}</ul></details>`;
   }).join('');
+
+  renderReportSummary('report-free', [['復習した問題',`${freeQuestions}問`],['正解',`${freeCorrect}回`],['不正解',`${freeWrong}回`]]);
+  const activity = loadStudyActivity();
+  document.getElementById('report-history').innerHTML = activity.map(event => {
+    if(!event || !Object.hasOwn(STUDY_ACTIVITY_LABELS, event.mode)) return '';
+    const label = STUDY_ACTIVITY_LABELS[event.mode];
+    const date = reportDateText(event.at, reportTime);
+    if(typeof label !== 'string' || date === '—') return '';
+    const story = event.storyId && STORY_DATA.find(item => item.id === event.storyId);
+    const question = event.questionId && QUESTIONS.find(item => item.id === event.questionId);
+    const scenario = event.caseId && CASE_QUESTIONS.find(item => item.id === event.caseId);
+    const title = [story?.title, question?.question || scenario?.title].filter(Boolean).join(' ／ ');
+    const result = event.total === 1 ? (event.correct ? '正解' : '不正解')
+      : Number.isInteger(event.total) && Number.isInteger(event.correct) ? `${event.correct}/${event.total}問正解` : '';
+    return `<li><time datetime="${new Date(event.at).toISOString()}">${date}</time>
+      <b>${label}${result ? ' ／ ' + result : ''}</b>${trialEscape(title)}</li>`;
+  }).join('') || '<li>学習履歴はまだありません。</li>';
+  showScreen('screen-study-report');
+  window.scrollTo(0,0);
+  document.getElementById('study-report-title').focus();
 }
 
 /* ============================================================
@@ -1760,6 +1915,11 @@ function selectChoice(i){
     note.textContent = '回答を保存できませんでした。もう一度お試しください。';
     return;
   }
+  const activityMode = storyExercise ? 'storyQuestion' : entry.practice ? 'free'
+    : confirmation ? 'confirmation' : isReview ? 'review' : quizSource === 'todaysPick' ? 'pick' : 'new';
+  recordStudyActivity(activityMode, {
+    questionId:q.id, storyId:storyExercise ? storyCurrent : undefined, correct:Number(isCorrect), total:1
+  });
   finishQuizAnswer(i, entry, entry.wasWeak);
   if(storyExercise) recordStoryExercise(Number(isCorrect), 1);
 }
@@ -2111,6 +2271,7 @@ function finishMockExam(){
     </details>`;
   }).join('');
 
+  recordStudyActivity('mock', { correct, total:mockQueue.length });
   showScreen('screen-mock-result');
 }
 
@@ -2250,7 +2411,7 @@ function selectCaseChoice(si, i){
 }
 
 function checkCaseAnswers(){
-  if(storyExercise?.answered) return;
+  if(currentCaseChecked || storyExercise?.answered) return;
   if(currentCaseAnswers.includes(null)){
     alert('すべての設問に回答してから確認してください。');
     return;
@@ -2278,6 +2439,9 @@ function checkCaseAnswers(){
     explainEl.className = 'case-sub-explain show ' + (isCorrect ? 'is-correct' : 'is-wrong');
   });
 
+  recordStudyActivity(storyExercise ? 'storyCase' : 'case', {
+    caseId:currentCase.id, storyId:storyExercise ? storyCurrent : undefined, correct:correctCount, total:currentCase.subs.length
+  });
   const btn = document.getElementById('case-check-btn');
   btn.textContent = `${correctCount} / ${currentCase.subs.length}問 正解`;
   btn.disabled = true;
@@ -2566,6 +2730,7 @@ function openStory(id, returnToPractice = false){
       submit.addEventListener('click',()=>{
         if(answered||!selected)return;
         answered=true; const correct=selected===block.correctChoiceId;
+        recordStudyActivity('mission', { storyId:id, correct:Number(correct), total:1 });
         feedback.className=`story-mission-feedback ${correct?'is-correct':'is-incorrect'}`;
         const answer=block.choices.find(choice=>choice.id===block.correctChoiceId);
         feedback.textContent=`${correct?'✓ 正解です。':'✕ 今回は不正解です。'} 正解：${answer.text}。${block.explanation}`;
@@ -2626,7 +2791,8 @@ function openStory(id, returnToPractice = false){
           saved[id] = saved[id] || {};
           saved[id].answers = saved[id].answers || {};
           saved[id].answers[check.id]=choice.id;
-          if(!saveStoryProgress(saved)) feedback.textContent += ' 記録を保存できませんでした。';
+          if(saveStoryProgress(saved)) recordStudyActivity('storyCheck', { storyId:id, correct:Number(choice.id===check.correctChoiceId), total:1 });
+          else feedback.textContent += ' 記録を保存できませんでした。';
         });
         group.append(button);
       });
@@ -2640,8 +2806,12 @@ function openStory(id, returnToPractice = false){
   done.addEventListener('click',() => {
     const saved=storyProgress();
     saved[id] = saved[id] || {};
+    const wasCompleted = !!saved[id].completedAt;
     saved[id].completedAt = saved[id].completedAt || new Date().toISOString();
-    if(saveStoryProgress(saved)){ done.textContent='読了済み ✓'; message.textContent='読了を記録しました。'; }
+    if(saveStoryProgress(saved)){
+      if(!wasCompleted) recordStudyActivity('storyRead', { storyId:id });
+      done.textContent='読了済み ✓'; message.textContent='読了を記録しました。';
+    }
     else message.textContent='読了を保存できませんでした。';
   });
   const doneArea=storyElement('div',undefined,'story-section');
