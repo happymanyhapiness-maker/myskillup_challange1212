@@ -164,9 +164,14 @@
   .detail-head{ display:flex; align-items:center; gap:12px; margin-bottom: 26px; }
   .detail-chip{ width:22px; height:22px; border-radius:6px; flex-shrink:0; }
   .detail-name{ font-family:'Shippori Mincho',serif; font-size:20px; font-weight:700; }
-  .detail-dash{ display:flex; border-top:1px solid #2E2B33; border-bottom:1px solid #DCD5C9; padding:20px 0; margin-bottom: 20px; }
-  .detail-dash .dash-item{ flex:1; padding:0 16px; }
-  .detail-dash .dash-item:first-child{ padding-left:0; }
+  .detail-dash{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px 0; border-top:1px solid #2E2B33; border-bottom:1px solid #DCD5C9; padding:20px 0; margin-bottom:20px; }
+  .detail-dash .dash-item{ padding:0 8px; }
+  .detail-dash .dash-item:nth-child(3n+1){ border-left:0; padding-left:0; }
+  .detail-dash .dash-label{ font-size:12px; letter-spacing:0; }
+  .detail-dash .dash-num{ font-size:26px; }
+  #detail-action{ display:grid; gap:8px; }
+  #detail-action button:disabled{ opacity:.55; cursor:default; }
+  .detail-practice-note{ margin:10px 0 0; font-size:12px; color:#5C5764; line-height:1.7; }
   .detail-desc{ font-family:'BIZ UDPGothic',sans-serif; font-size:13px; line-height:1.95; color:#5C5764; margin-bottom: 22px; }
   .detail-empty{ font-family:'BIZ UDPGothic',sans-serif; font-size:12.5px; color:#B0A99C; line-height:1.9; margin-bottom: 22px; padding: 16px 0; border-top:1px dashed #DCD5C9; border-bottom:1px dashed #DCD5C9; text-align:center; }
   .detail-glossary-link{ text-align:center; font-size:12px; font-weight:700; color:#B08A6C; cursor:pointer; text-decoration:underline; text-underline-offset:4px; margin-top: 18px; }
@@ -427,16 +432,33 @@
     </div>
     <div class="detail-dash">
       <div class="dash-item">
-        <div class="dash-label">この分野の習得率</div>
-        <div class="dash-num" id="detail-pct" style="font-size:26px;">-<small>%</small></div>
+        <div class="dash-label">学習進捗率</div>
+        <div class="dash-num" id="detail-progress"></div>
       </div>
       <div class="dash-item">
-        <div class="dash-label">出題数</div>
-        <div class="dash-num" id="detail-count" style="font-size:26px;">-</div>
+        <div class="dash-label">累計正答率</div>
+        <div class="dash-num" id="detail-accuracy"></div>
+      </div>
+      <div class="dash-item">
+        <div class="dash-label">習得率</div>
+        <div class="dash-num" id="detail-pct"></div>
+      </div>
+      <div class="dash-item">
+        <div class="dash-label">全問題数</div>
+        <div class="dash-num" id="detail-count"></div>
+      </div>
+      <div class="dash-item">
+        <div class="dash-label">習得済み問題数</div>
+        <div class="dash-num" id="detail-mastered"></div>
+      </div>
+      <div class="dash-item">
+        <div class="dash-label">復習待ち問題数</div>
+        <div class="dash-num" id="detail-waiting"></div>
       </div>
     </div>
     <div class="detail-desc" id="detail-desc"></div>
     <div id="detail-action"></div>
+    <p class="detail-practice-note">解答済みの問題は自由復習として記録します。未解答の問題は初回学習になります。</p>
     <div class="detail-glossary-link" id="detail-glossary-link">この分野の用語を見る →</div>
   </section>
 
@@ -458,6 +480,7 @@
     <div class="q-tag-row">
       <div class="q-tag" id="q-tag"></div>
       <div class="q-mode-badge" id="q-mode-badge"></div>
+      <div class="q-mode-badge" id="q-mastery-badge"></div>
       <div class="q-weak-badge" id="q-weak-badge" style="display:none;">苦手</div>
     </div>
     <div class="q-text" id="q-text"></div>
@@ -473,7 +496,7 @@
         <div class="fb-block-title">やさしい用語メモ</div>
         <div class="fb-term" id="fb-term"></div>
       </div>
-      <div class="fb-mastered" id="fb-mastered">🌟 この問題は習得済みになりました！次の復習は90日後です</div>
+      <div class="fb-mastered" id="fb-mastered">🌟 この問題は習得済みになりました！</div>
       <div class="fb-mastered" id="fb-weak-set" style="background:#FAEEF0; color:#B85C6B;">📌 この問題は「苦手」として記録しました。次の復習に出します</div>
       <div class="fb-mastered" id="fb-weak-cleared" style="background:#EFF6F1; color:#3E7A5C;">🎉 苦手を克服しました！</div>
     </div>
@@ -506,6 +529,7 @@
     <button class="btn btn-solid btn-full" id="story-result-next" type="button" hidden></button>
     <button class="btn btn-outline btn-full" id="story-result-back" type="button" hidden onclick="returnToStory()">ストーリーへ戻る</button>
     <button class="btn btn-outline btn-full" id="result-review-more" type="button" hidden onclick="startReview()">追加で5問復習する</button>
+    <button class="btn btn-outline btn-full" id="result-category" type="button" hidden>分野に戻る</button>
     <button class="btn btn-solid btn-full" id="result-top" onclick="goTop()">トップへ戻る</button>
   </section>
 
@@ -946,7 +970,8 @@ const ACTIVE_CATEGORIES = CATEGORIES.filter(c => QUESTIONS.some(q => q.category 
 const STORAGE_KEY = 'dm-study-progress';
 const DAY = 24 * 60 * 60 * 1000;
 const JST_OFFSET = 9 * 60 * 60 * 1000;
-const MASTERY_INTERVALS = [1, 3, 7, 30, 90];
+const MASTERY_INTERVALS = [1, 3, 7, 30];
+const MASTERY_LABELS = ['未定着', '理解した', '覚えてきた', '習得済み'];
 const REVIEW_TARGET = 15;
 const EXTRA_REVIEW_SIZE = 5;
 const OVERDUE_DAYS = 14;
@@ -1123,7 +1148,7 @@ function saveSession(){
     appStorage.setItem(SESSION_KEY, JSON.stringify({
       ids: quizQueue.map(q => q.id),
       quizIndex, correctCount, mode: currentMode, source: quizSource,
-      id: quizSessionId, skipped: quizSkipped
+      id: quizSessionId, skipped: quizSkipped, category:quizCategory, detailFrom
     }));
   }catch(e){}
 }
@@ -1144,7 +1169,7 @@ function renderResumeCard(){
     card.style.display = 'none';
     return;
   }
-  const modeLabel = session.mode === 'review' ? '復習' : '新規';
+  const modeLabel = quizModeLabel(session.mode);
   card.style.display = 'flex';
   document.getElementById('resume-title').textContent =
     `${modeLabel}｜${session.quizIndex + 1} / ${session.ids.length}問目から`;
@@ -1161,6 +1186,8 @@ function resumeSession(){
   correctCount = session.correctCount || 0;
   currentMode = session.mode || 'new';
   quizSource = session.source || 'normal';
+  quizCategory = session.category || null;
+  detailFrom = session.detailFrom || 'top';
   quizSkipped = session.skipped || 0;
   quizLegacyUncertain = !session.id && !!PROGRESS[restored[quizIndex].id]?.seen;
   quizSessionId = session.id || (quizLegacyUncertain ? null : createQuizSessionId());
@@ -1191,19 +1218,16 @@ function confirmedStreak(entry){
     entry.correctStreak === 2 ? 1 : 0;
 }
 
-/* 旧履歴は読むだけで段階へ対応付け、確実な情報だけを使う。 */
+/* 保存済みのLv.4は新しい判定でLv.3として扱う。履歴と日付は書き換えない。 */
 function masteryLevel(entry){
   if(!entry?.seen) return null;
-  if(Number.isInteger(entry.masteryLevel)) return entry.masteryLevel;
-  if(entry.streakVersion === 1){
-    return entry.mastered ? 4 : Math.min(3, entry.correctStreak);
-  }
+  if(Number.isInteger(entry.masteryLevel)) return Math.min(3, entry.masteryLevel);
+  if(entry.streakVersion === 1) return entry.mastered ? 3 : Math.min(3, entry.correctStreak);
   return confirmedStreak(entry) === 1 ? 1 : null;
 }
 
 function isMastered(entry){
-  const level = masteryLevel(entry);
-  return level === null ? !!entry?.mastered && !!entry.seen : level === 4;
+  return masteryLevel(entry) === 3;
 }
 
 function isWeak(entry){
@@ -1215,42 +1239,64 @@ function answeredToday(entry, day = reviewDay()){
     (Number.isFinite(entry?.lastAnsweredAt) && reviewDay(entry.lastAnsweredAt) === day);
 }
 
-function recordAnswer(qid, isCorrect, isReviewMode, sessionAnswer){
+function recordAnswer(qid, isCorrect, isReviewMode, sessionAnswer, isPractice = false){
   const progress = loadProgress(null);
   if(!progress) return null;
   const current = getEntry(qid, progress);
   const now = Date.now();
   const day = reviewDay(now);
-  if(isReviewMode && answeredToday(current, day)) return null;
+  if(isPractice && current.seen){
+    const previous = current.freePractice;
+    const entry = {
+      correctCount: (previous?.correctCount || 0) + Number(isCorrect),
+      wrongCount: (previous?.wrongCount || 0) + Number(!isCorrect),
+      lastAnsweredAt: now,
+      correctStreak: isCorrect ? (previous?.correctStreak || 0) + 1 : 0,
+      practice: true
+    };
+    if(sessionAnswer){
+      entry.sessionAnswer = { ...sessionAnswer, feedback:{ ...entry } };
+    } else if(previous?.sessionAnswer){
+      entry.sessionAnswer = previous.sessionAnswer;
+    }
+    progress[qid] = { ...current, freePractice:entry };
+    if(!saveProgress(progress)) return null;
+    PROGRESS = progress;
+    markStudiedToday();
+    return entry;
+  }
+  if(isReviewMode && !isReviewDue(current, now)) return null;
 
-  const entry = { ...current, streakVersion:1, seen:true, lastAnsweredAt:now };
+  const entry = { ...current, masteryVersion:2, streakVersion:1, seen:true, lastAnsweredAt:now };
   if(current.seen && current.streakVersion !== 1) entry.legacyProgress = current;
 
   const previousLevel = masteryLevel(current) ?? 0;
-  entry.masteryLevel = isCorrect ? Math.min(4, previousLevel + 1) : Math.max(0, previousLevel - 1);
-  entry.mastered = entry.masteryLevel === 4;
-  const newlyMastered = entry.mastered && previousLevel < 4;
-  entry.weak = entry.masteryLevel === 0;
+  const canAdvance = !current.seen || isReviewDue(current, now);
+  const level = isCorrect
+    ? Math.min(3, previousLevel + Number(canAdvance))
+    : Math.max(0, previousLevel - 1);
+  // 保存形式を旧版と共有し、旧版へ戻しても習得済みとして読めるようにする。
+  entry.masteryLevel = level === 3 ? 4 : level;
+  entry.mastered = level === 3;
+  const newlyMastered = entry.mastered && previousLevel < 3;
+  entry.weak = level === 0;
   entry.correctStreak = isCorrect ? confirmedStreak(current) + 1 : 0;
   entry.wrongStreak = isCorrect ? 0 : (current.wrongStreak || 0) + 1;
   if(isCorrect){
-    entry.correctCount++;
+    entry.correctCount = (entry.correctCount || 0) + 1;
     delete entry.qualityRevisionPending;
-  }
-  else entry.wrongCount++;
+  } else entry.wrongCount = (entry.wrongCount || 0) + 1;
 
-  let days = MASTERY_INTERVALS[entry.masteryLevel];
-  if(isCorrect && !current.seen) days = 7;
-  if(!isCorrect && previousLevel === 4) days = 7;
-  if(entry.wrongStreak >= 2) days = 1;
-  entry.nextReviewAt = reviewDateAfter(now, days);
+  if(!isCorrect || canAdvance){
+    entry.nextReviewAt = reviewDateAfter(now, MASTERY_INTERVALS[level]);
+  }
   if(isReviewMode) entry.lastReviewedDay = day;
 
   if(sessionAnswer){
-    const { correctCount, correctStreak, wrongCount, mastered, weak, masteryLevel } = entry;
+    const { correctCount, correctStreak, wrongCount, mastered, weak } = entry;
     entry.sessionAnswer = {
       ...sessionAnswer, wasWeak:isWeak(current),
-      feedback:{ correctCount, correctStreak, wrongCount, mastered, weak, masteryLevel,
+      feedback:{ correctCount, correctStreak, wrongCount, mastered, weak, masteryLevel:level,
         newlyMastered }
     };
   }
@@ -1272,48 +1318,28 @@ function getNewQuestions(limit, catKey){
 
 /* 「復習」：一度解いたことがあり、復習タイミングが来ている問題を優先度順に取り出す
    優先度：苦手(0) ＞ 新規で不正解＝復習待ち(1) ＞ 正解1回目(2) ＞ 正解2回目(3) ＞ 習得済み(99・実質除外) */
-function getReviewQueue(limit, catKey){
-  const now = Date.now();
-  const scored = QUESTIONS.filter(q => {
-    if(catKey && q.category !== catKey) return false;
-    const e = PROGRESS[q.id];
-    return e && e.seen;
-  }).map(q => {
-    const e = PROGRESS[q.id];
-    let priority;
-    const level = masteryLevel(e);
-    if(level !== null) priority = level;
-    else priority = e.weak ? 0 : (e.mastered ? 4 : 3);
-    return { q, priority, due: e.nextReviewAt == null || e.nextReviewAt <= now, nextReviewAt: e.nextReviewAt || 0 };
-  }).filter(x => x.due);
-
-  scored.sort((a,b) => a.priority - b.priority || a.nextReviewAt - b.nextReviewAt);
-  return scored.slice(0, limit || 10).map(x => x.q);
+function isReviewDue(entry, now = Date.now()){
+  return !!entry?.seen && !answeredToday(entry, reviewDay(now)) &&
+    (entry.nextReviewAt == null || entry.nextReviewAt <= now);
 }
 
-function confirmationReviewStatus(entry){
-  if(!entry?.seen || !entry.mastered || entry.streakVersion === 1) return null;
-  return entry.correctCount < 3 ? '誤判定' : '判定保留';
+function getReviewQueue(catKey, now){
+  return QUESTIONS.filter(q => (!catKey || q.category === catKey) && isReviewDue(PROGRESS[q.id], now))
+    .sort((a,b) => {
+      const first = PROGRESS[a.id], second = PROGRESS[b.id];
+      return (masteryLevel(first) ?? (first.weak ? 0 : 2)) -
+        (masteryLevel(second) ?? (second.weak ? 0 : 2)) ||
+        (first.nextReviewAt || 0) - (second.nextReviewAt || 0);
+    });
 }
 
 function getCombinedReviewQueue(limit, catKey){
-  const definite = [], pending = [], revised = [];
-  for(const q of QUESTIONS){
-    if(catKey && q.category !== catKey) continue;
-    const status = confirmationReviewStatus(PROGRESS[q.id]);
-    if(status === '誤判定') definite.push(q);
-    if(status === '判定保留') pending.push(q);
-    if(PROGRESS[q.id]?.qualityRevisionPending) revised.push(q);
-  }
   const now = Date.now();
   const day = reviewDay(now);
-  const due = getReviewQueue(QUESTIONS.length, catKey);
-  const unique = new Map([...definite, ...due, ...revised, ...pending].map(q => [q.id, q]));
   const urgent = [], overdue = [], routine = [];
-  for(const q of unique.values()){
+  for(const q of getReviewQueue(catKey, now)){
     const entry = PROGRESS[q.id];
-    if(answeredToday(entry, day)) continue;
-    if(confirmationReviewStatus(entry) === '誤判定' || entry.wrongStreak >= 2){
+    if(entry.wrongStreak >= 2 || entry.qualityRevisionPending){
       urgent.push(q);
     } else if(Number.isFinite(entry.nextReviewAt) && day - reviewDay(entry.nextReviewAt) >= OVERDUE_DAYS){
       overdue.push(q);
@@ -1344,9 +1370,24 @@ function dailyReview(){
 
 function getCategoryStats(catKey){
   const qs = QUESTIONS.filter(q => q.category === catKey);
-  if(qs.length === 0) return { total:0, mastered:0, pct:0 };
-  const masteredCount = qs.filter(q => isMastered(PROGRESS[q.id])).length;
-  return { total: qs.length, mastered: masteredCount, pct: Math.round((masteredCount/qs.length)*100) };
+  const total = qs.length;
+  let seen = 0, mastered = 0, correct = 0, wrong = 0, waiting = 0;
+  const now = Date.now();
+  for(const q of qs){
+    const entry = PROGRESS[q.id];
+    if(!entry?.seen) continue;
+    seen++;
+    if(isMastered(entry)) mastered++;
+    if(isReviewDue(entry, now)) waiting++;
+    correct += entry.correctCount || 0;
+    wrong += entry.wrongCount || 0;
+  }
+  return {
+    total, mastered, waiting,
+    pct: total ? Math.round(100 * mastered / total) : 0,
+    progressPct: total ? Math.round(100 * seen / total) : 0,
+    accuracyPct: correct + wrong ? Math.round(100 * correct / (correct + wrong)) : null
+  };
 }
 function getOverallPct(){
   if(QUESTIONS.length===0) return 0;
@@ -1450,35 +1491,50 @@ function goTop(){ storyExercise = null; renderIndex(); renderTodaysPick(); rende
 function showAllCategories(){ renderAllCategories(); showScreen('screen-all-categories'); }
 
 let detailFrom = 'top';
+const CATEGORY_ACTIONS = [
+  ['new', '新しい問題を解く'],
+  ['all', '全問に再挑戦する'],
+  ['unmastered', '未習得の問題を解く'],
+  ['wrong', '間違えた問題を解く']
+];
+
+function getCategoryQuestions(key, mode){
+  return QUESTIONS.filter(q => {
+    if(q.category !== key) return false;
+    const entry = PROGRESS[q.id];
+    if(mode === 'new') return !entry?.seen;
+    if(mode === 'unmastered') return !isMastered(entry);
+    if(mode === 'wrong') return entry?.wrongCount > 0 || entry?.freePractice?.wrongCount > 0;
+    return mode === 'all';
+  });
+}
 function openDetail(key, from){
   detailFrom = from;
+  PROGRESS = loadProgress(PROGRESS);
   const c = CATEGORIES.find(x => x.key === key);
   const stats = getCategoryStats(key);
   document.getElementById('detail-chip').style.background = c.color;
   document.getElementById('detail-name').textContent = c.name;
+  document.getElementById('detail-progress').innerHTML = `${stats.progressPct}<small>%</small>`;
+  document.getElementById('detail-accuracy').innerHTML = stats.accuracyPct === null ? '—' : `${stats.accuracyPct}<small>%</small>`;
   document.getElementById('detail-pct').innerHTML = `${stats.pct}<small>%</small>`;
-  document.getElementById('detail-count').textContent = stats.total ? `${stats.total}問` : '-';
+  document.getElementById('detail-count').textContent = `${stats.total}問`;
+  document.getElementById('detail-mastered').textContent = `${stats.mastered}問`;
+  document.getElementById('detail-waiting').textContent = `${stats.waiting}問`;
   document.getElementById('detail-desc').textContent = c.desc;
 
-  const actionEl = document.getElementById('detail-action');
-  if(stats.total){
-    const newCount = getNewQuestions(9999, key).length;
-    let html = '';
-    if(newCount > 0){
-      html += `<button class="btn btn-solid btn-full" onclick="startNewForCategory('${key}')">新しい問題を解く（${newCount}問）</button>`;
-    } else {
-      html += `<div class="detail-empty">この分野は新規問題を解き終えました。復習で定着させましょう。</div>`;
-    }
-    actionEl.innerHTML = html;
-  } else {
-    actionEl.innerHTML = `<div class="detail-empty">この分野の問題は、いま準備中です。<br>もう少しお待ちください。</div>
-      <button class="btn btn-disabled btn-full">準備中</button>`;
-  }
+  document.getElementById('detail-action').innerHTML = CATEGORY_ACTIONS.map(([mode,label]) => {
+    const count = getCategoryQuestions(key, mode).length;
+    const style = mode === 'new' ? 'btn-solid' : 'btn-outline';
+    return `<button type="button" class="btn ${style} btn-full"
+      onclick="startCategoryStudy('${key}','${mode}')" ${count ? '' : 'disabled'}>${label}（${count}問）</button>`;
+  }).join('');
   document.getElementById('detail-glossary-link').onclick = () => showGlossary('detail', key);
   showScreen('screen-category-detail');
 }
 function backFromDetail(){
-  showScreen(detailFrom === 'all' ? 'screen-all-categories' : 'screen-top');
+  if(detailFrom === 'all') showAllCategories();
+  else goTop();
 }
 
 /* ============================================================
@@ -1518,17 +1574,23 @@ function backFromGlossary(){
    出題ロジック
 ============================================================ */
 let quizQueue = [], quizIndex = 0, correctCount = 0, currentMode = 'new', quizSource = 'normal';
-let quizSessionId, quizAnswered, quizSkipped, quizLegacyUncertain;
+let quizSessionId, quizAnswered, quizSkipped, quizLegacyUncertain, quizCategory;
+
+function quizModeLabel(mode){
+  if(mode === 'review') return '復習';
+  return mode === 'free' ? '自由復習' : '新規';
+}
 
 function createQuizSessionId(){
   return Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
 }
 
-function startQuizFromQueue(qs, mode, source){
+function startQuizFromQueue(qs, mode, source, category = null){
   if(qs.length === 0) return;
   quizQueue = qs;
   currentMode = mode || 'new';
   quizSource = source || 'normal';
+  quizCategory = category;
   quizSessionId = storyExercise ? null : createQuizSessionId();
   quizSkipped = 0;
   quizLegacyUncertain = false;
@@ -1548,8 +1610,10 @@ function startTodaysPickOne(){
   if(!cat) return;
   startQuizFromQueue(getNewQuestions(1, cat.key), 'new', 'normal');
 }
-function startNewForCategory(key, limit){
-  startQuizFromQueue(getNewQuestions(limit || 5, key), 'new', 'normal');
+function startCategoryStudy(key, mode){
+  PROGRESS = loadProgress(PROGRESS);
+  const questions = getCategoryQuestions(key, mode);
+  startQuizFromQueue(questions, mode === 'new' ? 'new' : 'free', 'normal', key);
 }
 function startNewQuiz(limit){
   startQuizFromQueue(getNewQuestions(limit || 5), 'new', 'normal');
@@ -1566,13 +1630,14 @@ function skipAnsweredReviewQuestions(){
   if(currentMode !== 'review') return;
   while(quizIndex < quizQueue.length){
     const qid = quizQueue[quizIndex].id;
-    if(getSavedQuizAnswer(qid) || !answeredToday(PROGRESS[qid])) break;
+    if(getSavedQuizAnswer(qid) || isReviewDue(PROGRESS[qid])) break;
     quizIndex++;
     quizSkipped++;
   }
 }
 
 function renderQuestion(){
+  PROGRESS = loadProgress(PROGRESS);
   skipAnsweredReviewQuestions();
   if(quizIndex >= quizQueue.length){ showResult(); return; }
   const q = quizQueue[quizIndex];
@@ -1595,14 +1660,14 @@ function renderQuestion(){
   document.getElementById('q-tag').textContent = q.tag;
   const entry = PROGRESS[q.id];
   const saved = storyExercise ? null : getSavedQuizAnswer(q.id);
-  const confirmation = currentMode === 'review' &&
-    (saved ? saved.confirmation : confirmationReviewStatus(entry));
-  let modeLabel = currentMode === 'review' ? '復習' : '新規';
+  let modeLabel = quizModeLabel(currentMode);
+  if(currentMode === 'free' && (!entry?.seen || (saved && !saved.feedback.practice))) modeLabel = '初回学習';
   if(storyExercise) modeLabel = '関連演習';
-  if(confirmation) modeLabel = `確認復習｜${confirmation}`;
+  if(currentMode === 'review' && (saved ? saved.confirmation : isMastered(entry))) modeLabel = '確認復習';
   if(entry?.qualityRevisionPending) modeLabel += '｜改訂版の再確認（従来 ' +
     (masteryLevel(entry) == null ? (entry.mastered ? '習得済み' : '学習済み') : 'Lv.' + masteryLevel(entry)) + '）';
   document.getElementById('q-mode-badge').textContent = modeLabel;
+  renderMasteryBadge(entry);
   document.getElementById('q-weak-badge').style.display = isWeak(entry) ? 'inline-block' : 'none';
   document.getElementById('q-text').textContent = q.question;
 
@@ -1632,9 +1697,17 @@ function renderQuestion(){
   }
 }
 
+function renderMasteryBadge(entry){
+  const level = masteryLevel(entry);
+  document.getElementById('q-mastery-badge').textContent = level === null
+    ? (entry?.seen ? 'レベル未確定' : '未解答')
+    : `Lv.${level} ${MASTERY_LABELS[level]}`;
+}
+
 function getSavedQuizAnswer(qid){
-  const saved = PROGRESS[qid]?.sessionAnswer;
-  return saved && saved.id === quizSessionId && saved.index === quizIndex ? saved : null;
+  const entry = PROGRESS[qid];
+  return [entry?.sessionAnswer, entry?.freePractice?.sessionAnswer].find(saved =>
+    saved && saved.id === quizSessionId && saved.index === quizIndex) || null;
 }
 
 /* 解答後の見出し：状況（初回・復習・連続正解・間違いの回数）に合わせて、いくつかの言い方から選ぶ */
@@ -1672,15 +1745,15 @@ function selectChoice(i){
   }
 
   const isCorrect = i === q.answer;
-  if(currentMode === 'review' && answeredToday(PROGRESS[q.id])){
+  if(currentMode === 'review' && !isReviewDue(PROGRESS[q.id])){
     renderQuestion();
     return;
   }
   const wasWeak = isWeak(PROGRESS[q.id]);
   const isReview = currentMode === 'review';
-  const confirmation = isReview ? confirmationReviewStatus(PROGRESS[q.id]) : null;
+  const confirmation = isReview && isMastered(PROGRESS[q.id]);
   const receipt = storyExercise ? null : { id:quizSessionId, index:quizIndex, choice:i, confirmation };
-  const entry = recordAnswer(q.id, isCorrect, isReview, receipt);
+  const entry = recordAnswer(q.id, isCorrect, isReview, receipt, !isReview);
   const note = document.getElementById('q-save-note');
   note.hidden = !!entry;
   if(!entry){
@@ -1728,9 +1801,10 @@ function finishQuizAnswer(i, entry, wasWeak){
     document.getElementById('fb-term-wrap').style.display = 'none';
   }
 
-  document.getElementById('fb-mastered').classList.toggle('show', isCorrect && (entry.newlyMastered ?? (entry.mastered && entry.correctStreak === 3)));
+  renderMasteryBadge(PROGRESS[q.id]);
+  document.getElementById('fb-mastered').classList.toggle('show', isCorrect && !!entry.newlyMastered);
   document.getElementById('fb-weak-set').classList.toggle('show', entry.weak && !wasWeak);
-  document.getElementById('fb-weak-cleared').classList.toggle('show', wasWeak && !entry.weak && isCorrect);
+  document.getElementById('fb-weak-cleared').classList.toggle('show', !entry.practice && wasWeak && !entry.weak && isCorrect);
 
   showQuizNextButton();
 }
@@ -1765,11 +1839,11 @@ function showResult(){
     completeTodaysPick();
   }
   clearSession();
-  renderResult(correctCount, quizQueue.length - quizSkipped, false, currentMode === 'review');
+  renderResult(correctCount, quizQueue.length - quizSkipped, false, currentMode === 'review', currentMode === 'free', quizCategory);
   quizSource = 'normal';
 }
 
-function renderResult(correct, total, fromStory, fromReview){
+function renderResult(correct, total, fromStory, fromReview, fromPractice = false, category = null){
   document.getElementById('result-score').innerHTML = `${correct}<small>/${total}</small>`;
   const overall = getOverallPct();
   document.getElementById('result-ring-num').innerHTML = `${overall}<small>%</small>`;
@@ -1798,7 +1872,14 @@ function renderResult(correct, total, fromStory, fromReview){
     msg.textContent = '今日の復習は完了です';
     sub.textContent = 'おつかれさまでした。ここまでで十分です。';
   }
+  if(fromPractice){
+    msg.textContent = '自由学習の結果';
+    sub.textContent = '初回学習と自由復習の正解数を表示しています。';
+  }
   sub.hidden = fromStory;
+  const categoryButton = document.getElementById('result-category');
+  categoryButton.hidden = !category;
+  categoryButton.onclick = category ? () => openDetail(category, detailFrom) : null;
   const top = document.getElementById('result-top');
   top.classList.toggle('btn-outline', fromStory);
   top.classList.toggle('btn-solid', !fromStory);
