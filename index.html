@@ -134,6 +134,11 @@
   .report-category summary{ cursor:pointer; font-size:14px; font-weight:700; }
   .report-category .index-meters{ margin:7px 0 0 14px; max-width:260px; }
   .report-category summary > .report-note{ display:block; margin:6px 0 0 14px; font-weight:400; }
+  .report-filter{ display:flex; align-items:center; gap:8px; margin:10px 0; color:#5C5764; font-size:13px; }
+  .report-filter select{ font:inherit; font-size:16px; color:#2E2B33; background:transparent; border:1px solid #DCD5C9; border-radius:6px; padding:5px 8px; }
+  .report-question-link{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; min-height:44px; padding:5px 0; color:#2E2B33; font-weight:700; text-decoration:none; }
+  .report-question-link:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .report-question-link span{ color:#8A6B54; flex-shrink:0; }
   .report-question-summary{ display:flex; flex-wrap:wrap; gap:3px 12px; margin-top:4px; color:#5C5764; }
   @media (max-width:375px){ .index-row-button{ gap:8px; } }
   .index-track{ width:56px; height:4px; border-radius:999px; background:#E4DED2; overflow:hidden; }
@@ -459,7 +464,16 @@
     </section>
     <section class="report-section" aria-labelledby="report-categories-title">
       <h2 id="report-categories-title">分野別・問題別の学習状況</h2>
-      <p class="report-note">分野名を開くと、問題ごとの正誤回数・習得レベル・次回復習日を確認できます。</p>
+      <p class="report-note">分野を開き、問題文を選ぶとその1問を解けます。</p>
+      <label class="report-filter">絞り込み
+        <select id="report-question-filter" onchange="filterReportQuestions()">
+          <option value="all">全問</option>
+          <option value="unseen">未学習</option>
+          <option value="weak">苦手</option>
+          <option value="due">復習期限到来</option>
+          <option value="mastered">習得済み</option>
+        </select>
+      </label>
       <div id="report-categories"></div>
     </section>
     <section class="report-section" aria-labelledby="report-free-title">
@@ -1275,6 +1289,7 @@ function discardSession(){
 }
 
 function pauseQuiz(){
+  if(quizSource === 'studyReport'){ returnToStudyReport(); return; }
   if(storyExercise){ returnToStory(); return; }
   // renderQuestion のたびにその時点の状態を保存しているので、
   // ここでは保存済みの内容を維持したままTOPへ戻るだけでよい。
@@ -1567,7 +1582,78 @@ function renderReportSummary(id, metrics){
     `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
 }
 
-function showStudyReport(){
+function matchesReportFilter(entry, filter, now){
+  if(filter === 'unseen') return !entry?.seen;
+  if(filter === 'weak') return isWeak(entry);
+  if(filter === 'due') return isReviewDue(entry, now);
+  if(filter === 'mastered') return isMastered(entry);
+  return true;
+}
+
+function openReportCategories(){
+  return Array.from(document.querySelectorAll('#report-categories details[open]'), section => section.dataset.category);
+}
+
+function filterReportQuestions(){
+  PROGRESS = loadProgress(PROGRESS);
+  renderReportCategories(openReportCategories());
+}
+
+function renderReportCategories(openCategories){
+  const filter = document.getElementById('report-question-filter').value;
+  const now = Date.now();
+  document.getElementById('report-categories').innerHTML = CATEGORIES.map(category => {
+    const categoryStats = getCategoryStats(category.key);
+    const questions = QUESTIONS.filter(question => question.category === category.key &&
+      matchesReportFilter(PROGRESS[question.id], filter, now));
+    const rows = questions.map(question => {
+      const entry = PROGRESS[question.id];
+      const level = masteryLevel(entry);
+      const label = !entry?.seen ? '未学習' : level === null ? 'レベル未確定' : `Lv.${level} ${MASTERY_LABELS[level]}`;
+      return `<li><a class="report-question-link" id="report-question-${question.id}" href="#report-question-${question.id}"
+        onclick="event.preventDefault(); startReportQuestion('${question.id}')">${trialEscape(question.question)}<span aria-hidden="true">›</span></a>
+        <div class="report-question-summary">
+        <span>${label}</span><span>正解 ${entry?.correctCount || 0}回</span><span>不正解 ${entry?.wrongCount || 0}回</span>
+        <span>次回復習日 ${reportDateText(entry?.nextReviewAt)}</span>
+      </div></li>`;
+    }).join('');
+    return `<details class="report-category" data-category="${category.key}" ${openCategories.includes(category.key) ? 'open' : ''}>
+      <summary>${trialEscape(category.name)}（${filter === 'all' ? categoryStats.total + '問' : questions.length + '/' + categoryStats.total + '問'}）
+      ${categoryMeters(categoryStats)}<span class="report-note">累計正答率 ${categoryStats.accuracyPct === null ? '—' : categoryStats.accuracyPct + '%'} ／ 復習待ち ${categoryStats.waiting}問</span>
+      </summary><ul class="report-list">${rows || '<li>該当する問題はありません。</li>'}</ul></details>`;
+  }).join('');
+
+}
+
+let reportQuestionPosition = null;
+
+function reportQuestionMode(qid){
+  const entry = PROGRESS[qid];
+  if(!entry?.seen) return 'new';
+  return isReviewDue(entry) ? 'review' : 'free';
+}
+
+function startReportQuestion(qid){
+  const question = QUESTIONS.find(item => item.id === qid);
+  if(!question) return;
+  PROGRESS = loadProgress(PROGRESS);
+  reportQuestionPosition = {
+    qid, category:question.category, scrollY:window.scrollY,
+    filter:document.getElementById('report-question-filter').value,
+    openCategories:openReportCategories()
+  };
+  startQuizFromQueue([question], reportQuestionMode(qid), 'studyReport');
+  window.scrollTo(0,0);
+}
+
+function returnToStudyReport(){
+  const position = reportQuestionPosition;
+  reportQuestionPosition = null;
+  quizSource = 'normal';
+  showStudyReport(position);
+}
+
+function showStudyReport(position = null){
   PROGRESS = loadProgress(PROGRESS);
   const stats = getCategoryStats();
   renderReportSummary('report-overall', [
@@ -1598,21 +1684,8 @@ function showStudyReport(){
         <span>${count}問（${pct}%）</span></li>`;
     }).join('');
 
-  document.getElementById('report-categories').innerHTML = CATEGORIES.map(category => {
-    const categoryStats = getCategoryStats(category.key);
-    const rows = QUESTIONS.filter(question => question.category === category.key).map(question => {
-      const entry = PROGRESS[question.id];
-      const level = masteryLevel(entry);
-      const label = !entry?.seen ? '未学習' : level === null ? 'レベル未確定' : `Lv.${level} ${MASTERY_LABELS[level]}`;
-      return `<li><b>${trialEscape(question.question)}</b><div class="report-question-summary">
-        <span>${label}</span><span>正解 ${entry?.correctCount || 0}回</span><span>不正解 ${entry?.wrongCount || 0}回</span>
-        <span>次回復習日 ${reportDateText(entry?.nextReviewAt)}</span>
-      </div></li>`;
-    }).join('');
-    return `<details class="report-category"><summary>${trialEscape(category.name)}（${categoryStats.total}問）
-      ${categoryMeters(categoryStats)}<span class="report-note">累計正答率 ${categoryStats.accuracyPct === null ? '—' : categoryStats.accuracyPct + '%'} ／ 復習待ち ${categoryStats.waiting}問</span>
-      </summary><ul class="report-list">${rows}</ul></details>`;
-  }).join('');
+  document.getElementById('report-question-filter').value = position?.filter || 'all';
+  renderReportCategories(position?.openCategories || []);
 
   renderReportSummary('report-free', [['復習した問題',`${freeQuestions}問`],['正解',`${freeCorrect}回`],['不正解',`${freeWrong}回`]]);
   const activity = loadStudyActivity();
@@ -1631,8 +1704,10 @@ function showStudyReport(){
       <b>${label}${result ? ' ／ ' + result : ''}</b>${trialEscape(title)}</li>`;
   }).join('') || '<li>学習履歴はまだありません。</li>';
   showScreen('screen-study-report');
-  window.scrollTo(0,0);
-  document.getElementById('study-report-title').focus();
+  const target = position && (document.getElementById(`report-question-${position.qid}`) ||
+    document.querySelector(`.report-category[data-category="${position.category}"] summary`));
+  (target || document.getElementById('study-report-title')).focus({preventScroll:true});
+  window.scrollTo(0, position?.scrollY || 0);
 }
 
 /* ============================================================
@@ -1794,10 +1869,13 @@ function skipAnsweredReviewQuestions(){
 
 function renderQuestion(){
   PROGRESS = loadProgress(PROGRESS);
+  if(quizSource === 'studyReport'){
+    currentMode = reportQuestionMode(quizQueue[quizIndex].id);
+  }
   skipAnsweredReviewQuestions();
   if(quizIndex >= quizQueue.length){ showResult(); return; }
   const q = quizQueue[quizIndex];
-  if(currentMode === 'review' && quizSource !== 'reviewExtra' &&
+  if(currentMode === 'review' && quizSource !== 'reviewExtra' && quizSource !== 'studyReport' &&
       countReviewedToday() >= REVIEW_TARGET && !getSavedQuizAnswer(q.id)){
     quizQueue = quizQueue.slice(0, quizIndex);
     showResult();
@@ -1812,11 +1890,12 @@ function renderQuestion(){
   document.getElementById('q-progress-text').textContent =
     String(index+1).padStart(2,'0') + ' / ' + String(count).padStart(2,'0');
   document.getElementById('q-progress-bar').style.width = `${(index/count)*100}%`;
-  document.getElementById('q-back').textContent = storyExercise ? '← ストーリーへ戻る' : '← 中断する';
+  document.getElementById('q-back').textContent = storyExercise ? '← ストーリーへ戻る' :
+    quizSource === 'studyReport' ? '← 学習カルテへ戻る' : '← 中断する';
   document.getElementById('q-tag').textContent = q.tag;
   const entry = PROGRESS[q.id];
   const saved = storyExercise ? null : getSavedQuizAnswer(q.id);
-  let modeLabel = quizModeLabel(currentMode);
+  let modeLabel = quizSource === 'studyReport' && currentMode === 'new' ? '初回学習' : quizModeLabel(currentMode);
   if(currentMode === 'free' && (!entry?.seen || (saved && !saved.feedback.practice))) modeLabel = '初回学習';
   if(storyExercise) modeLabel = '関連演習';
   if(currentMode === 'review' && (saved ? saved.confirmation : isMastered(entry))) modeLabel = '確認復習';
@@ -1842,7 +1921,7 @@ function renderQuestion(){
   document.getElementById('q-next-btn').style.display = 'none';
 
   if(storyExercise) return;
-  if(!quizLegacyUncertain) saveSession();
+  if(!quizLegacyUncertain && quizSource !== 'studyReport') saveSession();
   if(saved){
     finishQuizAnswer(saved.choice, saved.feedback, saved.wasWeak);
   } else if(quizLegacyUncertain){
@@ -1900,6 +1979,9 @@ function selectChoice(i){
     return;
   }
 
+  if(quizSource === 'studyReport' && currentMode !== reportQuestionMode(q.id)){
+    renderQuestion();
+  }
   const isCorrect = i === q.answer;
   if(currentMode === 'review' && !isReviewDue(PROGRESS[q.id])){
     renderQuestion();
@@ -1907,7 +1989,8 @@ function selectChoice(i){
   }
   const isReview = currentMode === 'review';
   const confirmation = isReview && isMastered(PROGRESS[q.id]);
-  const receipt = storyExercise ? null : { id:quizSessionId, index:quizIndex, choice:i, confirmation };
+  const receipt = storyExercise || quizSource === 'studyReport' ? null
+    : { id:quizSessionId, index:quizIndex, choice:i, confirmation };
   const entry = recordAnswer(q.id, isCorrect, isReview, receipt, !isReview);
   const note = document.getElementById('q-save-note');
   note.hidden = !!entry;
@@ -1974,12 +2057,14 @@ function showQuizNextButton(){
   const nextBtn = document.getElementById('q-next-btn');
   nextBtn.style.display = 'block';
   nextBtn.textContent = storyExercise ? storyExerciseNextLabel() :
+    quizSource === 'studyReport' ? '学習カルテへ戻る' :
     (quizIndex+1 < quizQueue.length ? 'つぎへ' : '結果を見る');
 }
 
 function nextQuestion(){
   if(storyExercise){ advanceStoryExercise(); return; }
   if(!quizAnswered && !quizLegacyUncertain) return;
+  if(quizSource === 'studyReport'){ returnToStudyReport(); return; }
   if(quizLegacyUncertain){
     quizSkipped++;
     quizSessionId = createQuizSessionId();
