@@ -1270,6 +1270,7 @@ function recordAnswer(qid, isCorrect, isReviewMode, sessionAnswer, isPractice = 
   const entry = { ...current, masteryVersion:2, streakVersion:1, seen:true, lastAnsweredAt:now };
   if(current.seen && current.streakVersion !== 1) entry.legacyProgress = current;
 
+  const wasWeak = isWeak(current);
   const previousLevel = masteryLevel(current) ?? 0;
   const canAdvance = !current.seen || isReviewDue(current, now);
   const level = isCorrect
@@ -1295,7 +1296,7 @@ function recordAnswer(qid, isCorrect, isReviewMode, sessionAnswer, isPractice = 
   if(sessionAnswer){
     const { correctCount, correctStreak, wrongCount, mastered, weak } = entry;
     entry.sessionAnswer = {
-      ...sessionAnswer, wasWeak:isWeak(current),
+      ...sessionAnswer, wasWeak,
       feedback:{ correctCount, correctStreak, wrongCount, mastered, weak, masteryLevel:level,
         newlyMastered }
     };
@@ -1304,7 +1305,7 @@ function recordAnswer(qid, isCorrect, isReviewMode, sessionAnswer, isPractice = 
   if(!saveProgress(progress)) return null;
   PROGRESS = progress;
   markStudiedToday();
-  return { ...entry, newlyMastered };
+  return { ...entry, newlyMastered, wasWeak };
 }
 
 function getNewQuestions(limit, catKey){
@@ -1749,7 +1750,6 @@ function selectChoice(i){
     renderQuestion();
     return;
   }
-  const wasWeak = isWeak(PROGRESS[q.id]);
   const isReview = currentMode === 'review';
   const confirmation = isReview && isMastered(PROGRESS[q.id]);
   const receipt = storyExercise ? null : { id:quizSessionId, index:quizIndex, choice:i, confirmation };
@@ -1760,7 +1760,7 @@ function selectChoice(i){
     note.textContent = '回答を保存できませんでした。もう一度お試しください。';
     return;
   }
-  finishQuizAnswer(i, entry, wasWeak);
+  finishQuizAnswer(i, entry, entry.wasWeak);
   if(storyExercise) recordStoryExercise(Number(isCorrect), 1);
 }
 
@@ -1802,9 +1802,10 @@ function finishQuizAnswer(i, entry, wasWeak){
   }
 
   renderMasteryBadge(PROGRESS[q.id]);
-  document.getElementById('fb-mastered').classList.toggle('show', isCorrect && !!entry.newlyMastered);
-  document.getElementById('fb-weak-set').classList.toggle('show', entry.weak && !wasWeak);
-  document.getElementById('fb-weak-cleared').classList.toggle('show', !entry.practice && wasWeak && !entry.weak && isCorrect);
+  const normalAnswer = !entry.practice;
+  document.getElementById('fb-mastered').classList.toggle('show', normalAnswer && isCorrect && !!entry.newlyMastered);
+  document.getElementById('fb-weak-set').classList.toggle('show', normalAnswer && !isCorrect && entry.weak === true && !wasWeak);
+  document.getElementById('fb-weak-cleared').classList.toggle('show', normalAnswer && isCorrect && !!wasWeak && entry.weak === false);
 
   showQuizNextButton();
 }
