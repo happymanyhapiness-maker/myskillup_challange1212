@@ -349,6 +349,32 @@
   #case-story-next:not([hidden]){margin-top:10px}
 </style>
 <style>.story-stat{overflow-x:auto}.story-stat svg{min-width:560px}.story-stat svg.story-stat-compact{min-width:0}</style>
+<style>
+.flash-actions,.flash-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flash-actions button,.flash-filters label{flex:1 1 120px;min-width:0}
+.flash-filters label{flex-basis:100px;font-size:.78rem;color:#5C5764}
+.flash-filters select{width:100%;display:block;margin-top:4px}
+#screen-glossary button[id^="flash-"],.flash-filters select,#flash-related button,#flash-story-return{
+  min-height:44px;padding:8px 12px;border:1px solid #C8BCAF;border-radius:10px;
+  background:#FFFDF9;color:#40343B;font:inherit;cursor:pointer
+}
+#screen-glossary [aria-pressed="true"],#screen-glossary #flash-mastered{
+  background:#59463F;color:#FFFDF9
+}
+#screen-glossary button:disabled{opacity:.52;cursor:default}
+#flash-progress{width:100%;height:10px;accent-color:#796257}
+#flash-position,#flash-progress-text,.flash-sync{font-size:.8rem;color:#5C5764}
+#screen-glossary #flash-face{
+  width:100%;min-height:205px;padding:20px;overflow-wrap:anywhere;
+  background:#FBF5ED;border-color:#DCD5C9;text-align:left
+}
+#flash-face strong,#flash-face span,#flash-face small{display:block}
+#flash-face strong{font-family:'Shippori Mincho',serif;font-size:1.4rem;margin:10px 0}
+#flash-face span{line-height:1.7;margin:8px 0}
+#flash-face small{font-size:.78rem;color:#615660}
+#flash-related button{display:block;width:100%;text-align:left;margin-top:6px;overflow-wrap:anywhere}
+#flash-panel [hidden],#glossary-list[hidden],#flash-story-return[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -538,6 +564,40 @@
     <button class="back-link" id="glossary-back" onclick="backFromGlossary()">← 戻る</button>
     <div class="glossary-title">用語集</div>
     <div class="glossary-sub" id="glossary-sub">やさしい言い換えでまとめています</div>
+    <div class="flash-actions" role="group" aria-label="用語集の表示モード">
+      <button id="flash-list-mode" type="button" aria-pressed="true">用語一覧</button>
+      <button id="flash-card-mode" type="button" aria-pressed="false">暗記カード</button>
+    </div>
+    <div id="flash-panel" hidden>
+      <div class="flash-filters">
+        <label>章<select id="flash-chapter"><option value="">全章</option></select></label>
+        <label>分野<select id="flash-field"><option value="">全分野</option></select></label>
+        <label>暗記状態<select id="flash-status">
+          <option value="">すべて</option><option value="unseen">未確認</option>
+          <option value="learning">未習得</option><option value="mastered">習得済み</option>
+        </select></label>
+      </div>
+      <p id="flash-progress-text"></p>
+      <progress id="flash-progress" max="100" value="0" aria-labelledby="flash-progress-text"></progress>
+      <div class="flash-actions">
+        <button id="flash-shuffle" type="button">シャッフル</button>
+        <button id="flash-repeat" type="button" aria-pressed="false">苦手だけ繰り返す</button>
+      </div>
+      <p id="flash-position" role="status"></p>
+      <button id="flash-face" type="button" aria-expanded="false"></button>
+      <div id="flash-related" hidden></div>
+      <div class="flash-actions" id="flash-grade">
+        <button id="flash-learning" type="button">まだ覚えていない</button>
+        <button id="flash-mastered" type="button">覚えた</button>
+      </div>
+      <div class="flash-actions">
+        <button id="flash-prev" type="button">← 前のカード</button>
+        <button id="flash-next" type="button">次のカード →</button>
+      </div>
+      <div class="flash-sync">
+        <p id="flash-sync-status" role="status">このブラウザーに保存します。</p>
+      </div>
+    </div>
     <div id="glossary-list"></div>
   </section>
 
@@ -667,6 +727,7 @@
 
   <section class="screen" id="screen-story">
     <button class="back-link" type="button" onclick="showStoryList(false)">← ストーリー一覧へ</button>
+    <button class="back-link" type="button" id="flash-story-return" hidden>← 暗記カードへ戻る</button>
     <div id="story-content"></div>
   </section>
 
@@ -1774,6 +1835,7 @@ function backFromDetail(){
 let glossaryFrom = 'top';
 function showGlossary(from, catKey){
   glossaryFrom = { from, catKey };
+  window.flashcards?.reset(catKey);
   const items = buildGlossary(catKey);
   const cat = catKey ? CATEGORIES.find(c => c.key === catKey) : null;
   document.getElementById('glossary-sub').textContent =
@@ -2687,6 +2749,7 @@ function renderStatDiagram(block){
   return svg;
 }
 function openStory(id, returnToPractice = false){
+  if(!returnToPractice) document.getElementById('flash-story-return').hidden = true;
   const story = STORY_DATA.find(item => item.id === id);
   if(!story) return;
   storyExercise = null;
@@ -3015,6 +3078,284 @@ function setNextStoryButton(button){
 }
 
 function returnToStory(){ openStory(storyCurrent, true); }
+</script>
+<script type="module">
+const TERM_IDS = {"マスタデータ":"TERM-0001","参照データ":"TERM-0002","コンテンツのライフサイクル管理":"TERM-0003","DIKWモデル":"TERM-0004","データスワンプ":"TERM-0005","SSOT":"TERM-0006","トランザクションデータ":"TERM-0007","データライフサイクル":"TERM-0008","データドリブン経営":"TERM-0009","データスペース":"TERM-0010","データ資産":"TERM-0011","データオーナー":"TERM-0012","データスチュワード":"TERM-0013","DMO（データマネジメントオフィス。データマネジメント推進組織とも呼ばれる）":"TERM-0014","データマネジメントの組織構造":"TERM-0015","CDO":"TERM-0016","データガバナンスの基本行動":"TERM-0017","エスカレーションルール":"TERM-0018","責任と権限（アカウンタビリティ）":"TERM-0019","データガバナンスの目的":"TERM-0020","ルールの形骸化への対応":"TERM-0021","データガバナンスの推進":"TERM-0022","データ品質":"TERM-0023","名寄せ":"TERM-0024","最新性":"TERM-0025","一貫性":"TERM-0026","データクレンジング":"TERM-0027","マスタデータ管理（MDM）":"TERM-0028","一意性":"TERM-0029","完全性":"TERM-0030","異常値":"TERM-0031","データ品質の測定尺度":"TERM-0032","データ入力チェック（バリデーション）":"TERM-0033","データ品質の維持・改善":"TERM-0034","メタデータ":"TERM-0035","ビジネスメタデータ":"TERM-0036","データカタログ":"TERM-0037","データリネージ":"TERM-0038","ビジネスグロッサリー":"TERM-0039","匿名加工情報":"TERM-0040","メタデータの種類":"TERM-0041","データ辞書":"TERM-0042","ビジネス用語集":"TERM-0043","メタデータ品質・ガバナンス":"TERM-0044","データウェアハウス":"TERM-0045","シングル・ソース・オブ・トゥルース":"TERM-0046","ETL":"TERM-0047","データレイク":"TERM-0048","データマート":"TERM-0049","データ統合":"TERM-0050","API連携":"TERM-0051","相互運用性":"TERM-0052","ELT":"TERM-0053","データ仮想化":"TERM-0054","データファブリック":"TERM-0055","オントロジー":"TERM-0056","セマンティックレイヤー":"TERM-0057","セルフサービス分析":"TERM-0058","相関と因果":"TERM-0059","標準偏差":"TERM-0060","代表値":"TERM-0061","一次データ・二次データ":"TERM-0062","選択バイアス":"TERM-0063","確証バイアス":"TERM-0064","箱ひげ図":"TERM-0065","パレート図":"TERM-0066","仮説検定":"TERM-0067","標準化":"TERM-0068","回帰分析":"TERM-0069","移動平均":"TERM-0070","クローリング":"TERM-0071","ポーリング":"TERM-0072","量的データ・質的データ":"TERM-0073","正規分布":"TERM-0074","相関係数":"TERM-0075","ビッグデータ":"TERM-0076","パーソナルデータ":"TERM-0077","リフト値":"TERM-0078","線形計画法":"TERM-0079","AI事業者ガイドライン":"TERM-0080","識別AI":"TERM-0081","教師なし学習":"TERM-0082","強化学習":"TERM-0083","RAG":"TERM-0084","プロンプトエンジニアリング":"TERM-0085","ランダム性の制御":"TERM-0086","自律性と人間の関与":"TERM-0087","ガードレール":"TERM-0088","複数の生成AIによる検証":"TERM-0089","識別AIの利活用目的":"TERM-0090","人間中心のAI社会原則":"TERM-0091","AI-readyな社会":"TERM-0092","AI 利用時の留意事項":"TERM-0093","データアーキテクチャ":"TERM-0094","システム・オブ・レコード":"TERM-0095","データモデリング":"TERM-0096","正規化":"TERM-0097","エンティティ":"TERM-0098","主キー":"TERM-0099","概念データモデル":"TERM-0100","E-R図":"TERM-0101","共通のデータモデル":"TERM-0102","アクセス制御":"TERM-0103","情報セキュリティの3要素":"TERM-0104","リスクの評価":"TERM-0105","インシデント初動対応":"TERM-0106","アクセス権限の管理":"TERM-0107","データの安全な取扱い":"TERM-0108","ハルシネーション":"TERM-0109","エコーチェンバー":"TERM-0110","ファクトチェック":"TERM-0111","著作権法":"TERM-0112","営業秘密":"TERM-0113","限定提供データ":"TERM-0114","オプトイン":"TERM-0115","GDPR":"TERM-0116","データマスキング":"TERM-0117","データのねつ造・改ざん・盗用":"TERM-0118","AIガバナンス":"TERM-0119","個人情報":"TERM-0120","個人情報の取扱い":"TERM-0121","非構造化データ":"TERM-0122"};
+const EXAMPLES = {"DIKWモデル":{"storyId":"ST-0002","text":"出荷記録5万行から遅延率を比較できる形に整理し、業務の背景と結びつけて、改善に向けて何をするか判断します。"},"データオーナー":{"storyId":"ST-0005","text":"商品管理部長が、商品情報の定義・品質・利用について責任を持ちます。"},"データライフサイクル":{"storyId":"ST-0004","text":"展示会の発送用リストは、発送後も社内ルールで定めた期間だけ保管します。期限後は承認を受けて作業用コピーを廃棄します。"},"メタデータ":{"storyId":"ST-0007","text":"数字の意味を説明できるよう、データの定義などを整備し、内容が変わったときに更新します。"}};
+const FLASH_PREVIEW = false;
+const flashRecordPrefix = 'dm-flashcards-v1:';
+const oldFlashPreviewKey = 'dm-flashcards-preview-v1';
+
+function localFlashStore(preview) {
+  function valid(id, status) {
+    return /^TERM-[0-9]{4,}$/.test(id) && (status === 'learning' || status === 'mastered');
+  }
+  function read() {
+    const records = new Map();
+    // Retain ratings from the original preview on the same origin.
+    if (preview) {
+      const raw = localStorage.getItem(oldFlashPreviewKey);
+      if (raw) {
+        try {
+          for (const [id, status] of Object.entries(JSON.parse(raw) ?? {})) {
+            if (valid(id, status)) records.set(id, status);
+          }
+        } catch (error) {
+          if (!(error instanceof SyntaxError)) throw error;
+        }
+      }
+    }
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith(flashRecordPrefix)) continue;
+      const id = key.slice(flashRecordPrefix.length);
+      const status = localStorage.getItem(key);
+      if (valid(id, status)) records.set(id, status);
+    }
+    return records;
+  }
+  return {
+    read,
+    subscribe(refresh) {
+      window.addEventListener('storage', event => {
+        if (event.storageArea === localStorage && (event.key === null ||
+          event.key.startsWith(flashRecordPrefix) || (preview && event.key === oldFlashPreviewKey))) refresh();
+      });
+    },
+    async save(id, status) {
+      if (!valid(id, status)) throw new Error('Invalid flashcard rating');
+      // Separate keys keep simultaneous ratings of different terms independent.
+      localStorage.setItem(flashRecordPrefix + id, status);
+      return read();
+    }
+  };
+}
+
+const el = name => document.getElementById('flash-' + name);
+const approvedStories = STORY_DATA.filter(story => story.status === 'approved');
+const categoriesByTerm = new Map();
+for (const row of LEGACY_TERMS) {
+  if (!row.explain.term) continue;
+  const name = row.explain.term.split('→')[0].trim();
+  const fields = categoriesByTerm.get(name) || new Set();
+  fields.add(row.category);
+  categoriesByTerm.set(name, fields);
+}
+const practiceByTerm = new Map();
+for (const question of QUESTIONS) {
+  const practice = question.explain.practice;
+  if (!practice || !question.explain.term) continue;
+  const name = question.explain.term.split('→')[0].trim();
+  if (!practiceByTerm.has(name)) practiceByTerm.set(name, practice);
+}
+const cards = buildGlossary().map(item => {
+  const example = Object.hasOwn(EXAMPLES, item.term) ? EXAMPLES[item.term] : null;
+  const stories = approvedStories.filter(story =>
+    story.id === example?.storyId || story.terms.some(entry => entry.term === item.term)
+  );
+  return {
+    ...item,
+    id:TERM_IDS[item.term],
+    fields:categoriesByTerm.get(item.term),
+    stories,
+    storyExample:stories.some(story => story.id === example?.storyId) ? example.text : '',
+    practiceExample:practiceByTerm.get(item.term)
+  };
+});
+const byId = new Map(cards.map(card => [card.id, card]));
+const labels = { unseen:'未確認', learning:'未習得', mastered:'習得済み' };
+const list = document.getElementById('glossary-list');
+const subtitle = document.getElementById('glossary-sub');
+let records = new Map();
+let order = cards.map(card => card.id);
+let current = null;
+let flipped = false;
+let repeat = false;
+let ready = false;
+let saving = false;
+const store = localFlashStore(FLASH_PREVIEW);
+
+function option(select, value, label) {
+  select.add(new Option(label, value));
+}
+for (const chapter of [...new Set(cards.flatMap(card => card.stories.map(story => story.chapter)))].sort((a,b) => a-b)) {
+  option(el('chapter'), chapter, '第' + chapter + '章');
+}
+for (const category of CATEGORIES) {
+  if (cards.some(card => card.fields.has(category.key))) option(el('field'), category.key, category.name);
+}
+function scopedCards() {
+  const chapter = el('chapter').value;
+  const field = el('field').value;
+  return cards.filter(card => (!field || card.fields.has(field)) &&
+    (!chapter || card.stories.some(story => String(story.chapter) === chapter)));
+}
+
+function deck(scope = scopedCards()) {
+  const status = el('status').value;
+  const included = new Set(scope.filter(card => !status || (records.get(card.id) || 'unseen') === status).map(card => card.id));
+  return order.filter(id => included.has(id));
+}
+
+function selectCard(id) {
+  current = id ?? null;
+  flipped = false;
+}
+
+function render() {
+  if (el('panel').hidden) return;
+  const scope = scopedCards();
+  const queue = deck(scope);
+  if (!queue.includes(current)) selectCard(queue[0]);
+  const card = byId.get(current);
+  const index = queue.indexOf(current);
+  const count = scope.filter(item => records.get(item.id) === 'mastered').length;
+  const pct = scope.length ? Math.round(100 * count / scope.length) : 0;
+  el('progress-text').textContent = ready ? '暗記達成率 ' + pct + '%（' + count + ' / ' + scope.length + '語）' : '暗記達成率 —';
+  el('progress').value = ready ? pct : 0;
+  el('position').textContent = card
+    ? (index + 1) + ' / ' + queue.length + '枚' + (ready ? ' · ' + labels[records.get(current) || 'unseen'] : '')
+    : '条件に合うカードがありません。';
+  const face = el('face');
+  face.replaceChildren();
+  face.hidden = !card;
+  face.setAttribute('aria-expanded', String(flipped));
+  const related = el('related');
+  related.replaceChildren();
+  related.hidden = !flipped || !card?.stories.length;
+  el('grade').hidden = !card;
+  el('prev').disabled = saving || index <= 0;
+  el('next').disabled = saving || index < 0 || index >= queue.length - 1;
+  el('shuffle').disabled = saving || queue.length < 2;
+  el('repeat').setAttribute('aria-pressed', String(repeat));
+  el('repeat').disabled = saving || !ready;
+  for (const name of ['learning', 'mastered']) el(name).disabled = saving || !ready || !flipped;
+  for (const name of ['chapter', 'field', 'status']) el(name).disabled = saving;
+  if (!card) return;
+  face.append(storyElement('small', flipped ? '意味' : '用語'), storyElement('strong', card.term));
+  if (flipped) {
+    face.append(storyElement('span', card.desc));
+    if (card.storyExample) {
+      face.append(storyElement('small', 'タナカの会社で例えると…'), storyElement('span', card.storyExample));
+    } else if (card.practiceExample) {
+      face.append(storyElement('small', '具体例'), storyElement('span', card.practiceExample));
+    }
+    for (const story of card.stories) {
+      const button = storyElement('button', '第' + story.chapter + '章 第' + story.episode + '話　' + story.title + ' →');
+      button.type = 'button';
+      button.onclick = () => {
+        openStory(story.id);
+        el('story-return').hidden = false;
+        el('story-return').focus();
+        window.scrollTo(0, 0);
+      };
+      related.append(button);
+    }
+  }
+  face.append(storyElement('small', flipped ? 'タップして表へ' : 'タップして意味を見る'));
+}
+
+function showCards(active) {
+  list.hidden = active;
+  subtitle.hidden = active;
+  el('panel').hidden = !active;
+  el('card-mode').setAttribute('aria-pressed', String(active));
+  el('list-mode').setAttribute('aria-pressed', String(!active));
+  render();
+}
+window.flashcards = {
+  reset(field) {
+    el('field').value = field || '';
+    el('chapter').value = '';
+    el('status').value = '';
+    repeat = false;
+    order = cards.map(card => card.id);
+    selectCard(null);
+    showCards(false);
+  }
+};
+el('list-mode').onclick = () => showCards(false);
+el('card-mode').onclick = () => showCards(true);
+el('story-return').onclick = () => {
+  el('story-return').hidden = true;
+  showScreen('screen-glossary');
+  render();
+  el('face').focus();
+};
+el('face').onclick = () => {
+  flipped = !flipped;
+  render();
+};
+
+for (const name of ['chapter', 'field', 'status']) el(name).onchange = () => {
+  if (name === 'status') repeat = false;
+  selectCard(null);
+  render();
+};
+el('repeat').onclick = () => {
+  repeat = !repeat;
+  el('status').value = repeat ? 'learning' : '';
+  selectCard(null);
+  render();
+};
+el('shuffle').onclick = () => {
+  const before = deck();
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  // Make a shuffle visibly change the current deck even if it draws the same order.
+  if (deck().every((id, index) => id === before[index])) {
+    const first = order.indexOf(before[0]);
+    const second = order.indexOf(before[1]);
+    [order[first], order[second]] = [order[second], order[first]];
+  }
+  selectCard(null);
+  render();
+};
+for (const [name, delta] of [['prev', -1], ['next', 1]]) el(name).onclick = () => {
+  const queue = deck();
+  selectCard(queue[queue.indexOf(current) + delta]);
+  render();
+};
+
+async function grade(status) {
+  if (!ready || saving || !flipped || !current) return;
+  const id = current;
+  const queue = deck();
+  const after = queue.slice(queue.indexOf(id) + 1);
+  saving = true;
+  render();
+  try {
+    records = await store.save(id, status);
+    const remaining = deck();
+    selectCard(after.find(candidate => remaining.includes(candidate)) || remaining[0]);
+    el('sync-status').textContent = 'このブラウザーに保存しました。';
+  } catch {
+    el('sync-status').textContent = '保存できませんでした。もう一度お試しください。';
+  } finally {
+    saving = false;
+    render();
+    if (!el('panel').hidden && !el('face').hidden) el('face').focus({ preventScroll:true });
+  }
+}
+el('learning').onclick = () => grade('learning');
+el('mastered').onclick = () => grade('mastered');
+
+function refreshRatings() {
+  try {
+    records = store.read();
+    ready = true;
+    el('sync-status').textContent = 'このブラウザーに保存します。';
+  } catch {
+    ready = false;
+    el('sync-status').textContent = '暗記記録を読み込めませんでした。';
+  }
+  if (!saving) render();
+}
+refreshRatings();
+store.subscribe(refreshRatings);
+
 </script>
 </body>
 </html>
