@@ -382,6 +382,20 @@
 .accuracy-target{position:absolute;top:-3px;bottom:-3px;width:2px;background:#5C5764;transform:translateX(-50%)}
 .accuracy-result{margin:5px 0 10px}
 </style>
+<style>.reading-paragraphs{white-space:normal}
+.reading-paragraphs p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reading-paragraphs p+p{margin-top:.72em}
+:is(#screen-question,#screen-mock-question,#screen-case) .choice>div:last-child,
+:is(.fb-block-body,.case-sub-explain,.trial-explanation,.mock-review-body>div,.case-table-desc,.case-tbl td,.case-tbl th){
+  white-space:pre-wrap;overflow-wrap:anywhere
+}
+@media(max-width:600px){
+  :is(.q-text,.case-scenario,.case-sub-q){line-height:2}
+  :is(#q-choices,#mock-choices,#case-subs) .choice{align-items:flex-start;line-height:1.8;gap:12px}
+  :is(#q-choices,#mock-choices,#case-subs) .choice>div:last-child{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  :is(.fb-block-body,.case-sub-explain,.trial-explanation){line-height:2}
+}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -2021,6 +2035,44 @@ function skipAnsweredReviewQuestions(){
   }
 }
 
+const readingCaseBoundaries = {"case-7":["同じ100件を使って"],"case-8":["顧客提供の設計図は","顧客向け文書は"],"case-9":["配信委託は"],"case-10":["駅前6店舗の前年売上は"],"case-11":["現行AIは"],"case-13":["法人マスタは"],"case-14":["表2は","本部は"],"case-15":["資料を調査した結果は","次期担当者は"],"case-16":["部門長は","現場の追加確認は"],"case-17":["外部事例は","PoCは"],"case-18":["本格導入条件は","月間400件"],"case-f1":["POSは","調査対象は"],"case-f2":["追加検証の条件は"],"case-gap-01":["保存期限は","担当者は指定領域で"],"case-gap-02":["社内規程では","別の担当者が"],"case-gap-03":["POSは","現在の7日間は"]};
+const officialCaseFeedbackBoundaries = {
+  'case-s2': ['顧客 ID は、', '暫定対応としては、', '（解説は本アプリ独自']
+};
+
+function readingMarkup(text, role, starts = []){
+  const offsets = new Set();
+  if (role !== 'choice') {
+    for (const match of text.matchAll(/\n(?=\s*\S)/g)) offsets.add(match.index + 1);
+  }
+  if (role === 'prompt' && text.length >= 105) {
+    // Separate the actual request and lettered statements from their setup.
+    for (const match of text.matchAll(/(?:^|[。；;、，\n])\s*(?=[a-d]：)/g)) {
+      offsets.add(match.index + match[0].length);
+    }
+    const opening = text.split(/\n\s*\n/)[0];
+    const sentences = Array.from(opening.matchAll(/[^。！？\n]+[。！？]/g));
+    const task = sentences.findLast(match => /(?:どれか|いずれか|幾らか|いくらか|何か|選べ|求めよ)[。！？]$/.test(match[0]));
+    if (task?.index >= 35) offsets.add(task.index);
+  }
+  for (const start of starts) {
+    const offset = text.indexOf(start);
+    if (offset > 0) offsets.add(offset);
+  }
+  const boundaries = [0, ...Array.from(offsets).filter(i => i > 0 && i < text.length).sort((a, b) => a - b), text.length];
+  const chunks = boundaries.slice(0,-1).map((start,index) => text.slice(start,boundaries[index+1]));
+  const paragraphs = chunks.filter(chunk => chunk.trim()).length;
+  if (paragraphs < 2) return trialEscape(text);
+  return '<div class="reading-paragraphs">' + chunks.map(chunk => {
+    const [,leading,content,trailing] = chunk.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return trialEscape(leading) + (content ? '<p>' + trialEscape(content) + '</p>' : '') + trialEscape(trailing);
+  }).join('') + '</div>';
+}
+
+function renderReading(element, text, role, starts){
+  element.innerHTML = readingMarkup(text, role, starts);
+}
+
 function renderQuestion(){
   PROGRESS = loadProgress(PROGRESS);
   if(quizSource === 'studyReport'){
@@ -2058,7 +2110,7 @@ function renderQuestion(){
   document.getElementById('q-mode-badge').textContent = modeLabel;
   renderMasteryBadge(entry);
   document.getElementById('q-weak-badge').style.display = isWeak(entry) ? 'inline-block' : 'none';
-  document.getElementById('q-text').textContent = q.question;
+  renderReading(document.getElementById('q-text'), q.question, 'prompt');
 
   const choicesEl = document.getElementById('q-choices');
   choicesEl.innerHTML = q.choices.map((c,i) => `
@@ -2187,8 +2239,8 @@ function finishQuizAnswer(i, entry, wasWeak){
   head.className = 'feedback-head ' + (isCorrect ? 'is-correct' : 'is-wrong');
   fb.classList.add('show');
 
-  document.getElementById('fb-correct').textContent = q.explain.correct;
-  document.getElementById('fb-wrong').textContent = q.explain.wrong;
+  renderReading(document.getElementById('fb-correct'), q.explain.correct, 'feedback');
+  renderReading(document.getElementById('fb-wrong'), q.explain.wrong, 'feedback');
   const practice = document.getElementById('fb-practice');
   practice.textContent = q.explain.practice;
   practice.parentElement.hidden = q.qualityRevised && !q.explain.practice;
@@ -2412,7 +2464,7 @@ function renderMockQuestion(){
     String(mockIndex+1).padStart(2,'0') + ' / ' + String(mockQueue.length).padStart(2,'0');
   document.getElementById('mock-progress-bar').style.width = `${(mockIndex/mockQueue.length)*100}%`;
   document.getElementById('mock-tag').textContent = q.tag;
-  document.getElementById('mock-text').textContent = q.question;
+  renderReading(document.getElementById('mock-text'), q.question, 'prompt');
 
   const selected = mockAnswers[mockIndex];
   const choicesEl = document.getElementById('mock-choices');
@@ -2509,7 +2561,7 @@ function finishMockExam(){
       <div class="mock-review-body">
         <div><b>あなたの回答：</b>${trialEscape(yourAnswer)}</div>
         <div><b>正解：</b>${trialEscape(q.choices[q.answer])}</div>
-        <div class="trial-explanation">${trialEscape(q.explain.correct)}</div>${q.qualityRevised ? `<div class="trial-explanation">${trialEscape(q.explain.wrong)}</div>` : ''}
+        <div class="trial-explanation">${readingMarkup(q.explain.correct, 'feedback')}</div>${q.qualityRevised ? `<div class="trial-explanation">${readingMarkup(q.explain.wrong, 'feedback')}</div>` : ''}
       </div>
     </details>`;
   }).join('');
@@ -2572,7 +2624,7 @@ function openCase(id){
   const cat = CATEGORIES.find(cc => cc.key === currentCase.category);
   document.getElementById('case-tag').textContent = cat.name;
   document.getElementById('case-title').textContent = currentCase.title;
-  document.getElementById('case-scenario').textContent = currentCase.scenario;
+  renderReading(document.getElementById('case-scenario'), currentCase.scenario, 'scenario', readingCaseBoundaries[currentCase.id]);
 
   const tableEl = document.getElementById('case-table');
   let tblHtml = '';
@@ -2624,7 +2676,7 @@ function renderCaseSubs(){
   el.innerHTML = currentCase.subs.map((sub, si) => `
     <div class="case-sub-block">
       <div class="case-sub-label">設問${si+1}</div>
-      <div class="case-sub-q">${sub.optionExplanations ? trialEscape(sub.question) : sub.question}</div>
+      <div class="case-sub-q">${readingMarkup(sub.question, 'prompt')}</div>
       <div class="choices" id="case-choices-${si}">
         ${sub.choices.map((c,i) => `
           <div class="choice" role="button" tabindex="0" data-sub="${si}" data-index="${i}" onclick="selectCaseChoice(${si}, ${i})" onkeydown="handleCaseChoiceKey(event, ${si}, ${i})">
@@ -2678,7 +2730,7 @@ function checkCaseAnswers(){
     });
 
     const explainEl = document.getElementById(`case-explain-${si}`);
-    explainEl.textContent = caseLeadText(isCorrect, currentCase) + ' ' + sub.explain;
+    renderReading(explainEl, caseLeadText(isCorrect, currentCase) + ' ' + sub.explain, 'feedback', officialCaseFeedbackBoundaries[currentCase.id]);
     explainEl.className = 'case-sub-explain show ' + (isCorrect ? 'is-correct' : 'is-wrong');
   });
 
