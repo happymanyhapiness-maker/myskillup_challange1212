@@ -375,6 +375,13 @@
 #flash-related button{display:block;width:100%;text-align:left;margin-top:6px;overflow-wrap:anywhere}
 #flash-panel [hidden],#glossary-list[hidden],#flash-story-return[hidden]{display:none!important}
 </style>
+<style>.accuracy-scope{margin:10px 0}
+.accuracy-scope p{margin:4px 0}
+.accuracy-track.index-track{position:relative;display:block;width:100%;overflow:visible}
+.accuracy-track .index-fill{display:block;height:100%;border-radius:inherit}
+.accuracy-target{position:absolute;top:-3px;bottom:-3px;width:2px;background:#5C5764;transform:translateX(-50%)}
+.accuracy-result{margin:5px 0 10px}
+</style>
 </head>
 <body>
 <div class="frame">
@@ -483,6 +490,9 @@
     <section class="report-section" aria-labelledby="report-overall-title">
       <h2 id="report-overall-title">全体の学習状況</h2>
       <dl class="report-summary" id="report-overall"></dl>
+      <div id="report-accuracy"></div>
+      <p class="report-note">初回は記録開始後に確認できた初回の採点結果です。既に回答したと分かる設問は初回集計から外します。最新は各設問の最後の採点を1回ずつ集計した学習の目安です。合格を保証するものではありません。</p>
+      <p id="accuracy-save-status" class="report-note" role="status" hidden></p>
     </section>
     <section class="report-section" aria-labelledby="report-level-title">
       <h2 id="report-level-title">習得レベルの内訳</h2>
@@ -1638,6 +1648,86 @@ function reportDateText(timestamp, formatter = reportDate){
   return Number.isFinite(timestamp) && Number.isFinite(date.getTime()) ? formatter.format(date) : '—';
 }
 
+const ACCURACY_CASE_IDS = {"case-1":["Q1","Q2"],"case-2":["Q1","Q2"],"case-3":["Q1","Q2"],"case-4":["Q1","Q2"],"case-5":["Q1","Q2"],"case-6":["Q1","Q2"],"case-7":["Q1","Q2"],"case-8":["Q1","Q2"],"case-9":["Q1","Q2"],"case-10":["Q1","Q2"],"case-11":["Q1","Q2"],"case-12":["Q1","Q2"],"case-13":["Q1","Q2"],"case-14":["Q1","Q2"],"case-15":["Q1","Q2"],"case-16":["Q1","Q2"],"case-17":["Q1","Q2"],"case-18":["Q1","Q2"],"case-s1":["Q1"],"case-s2":["Q1"],"case-f1":["Q1"],"case-f2":["Q1"],"case-gap-01":["Q1","Q2"],"case-gap-02":["Q1","Q2"],"case-gap-03":["Q1","Q2"]};
+const ACCURACY_KEY = 'dm-answer-accuracy-v1';
+const ACCURACY_TARGET = 80;
+const ACCURACY_MIN = { A:20, B:10, cases:5, field:5 };
+let accuracySaveFailed = false;
+
+function loadAccuracy(){
+  try {
+    const data = JSON.parse(appStorage.getItem(ACCURACY_KEY) || '{}');
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  } catch { return {}; }
+}
+
+function saveAccuracy(answers){
+  if(!answers.length) return;
+  const write = () => {
+    const records = loadAccuracy();
+    for(const [id, correct, previouslySeen] of answers){
+      const previous = records[id];
+      records[id] = {
+        first:previous ? previous.first : previouslySeen ? null : correct,
+        latest:correct
+      };
+    }
+    appStorage.setItem(ACCURACY_KEY, JSON.stringify(records));
+  };
+  const updateStatus = failed => {
+    accuracySaveFailed = failed;
+    const status = document.getElementById('accuracy-save-status');
+    status.hidden = !accuracySaveFailed;
+    status.textContent = accuracySaveFailed ? '今回の正答率データを保存できませんでした。' : '';
+  };
+  if(navigator.locks){
+    navigator.locks.request(TRIAL_PREFIX + ACCURACY_KEY, write).then(() => updateStatus(false), () => updateStatus(true));
+  } else {
+    try { write(); updateStatus(false); } catch { updateStatus(true); }
+  }
+}
+
+function accuracyRow(label, items, records, key, minimum, minimumCases){
+  let correct = 0, count = 0;
+  const answeredCases = new Set();
+  for(const {id, caseId} of items){
+    const result = records[id]?.[key];
+    if(typeof result !== 'boolean') continue;
+    count++;
+    correct += Number(result);
+    if(caseId) answeredCases.add(caseId);
+  }
+  const pct = count ? 100 * correct / count : null;
+  const enough = count >= minimum && answeredCases.size >= minimumCases;
+  const display = value => new Intl.NumberFormat('ja', {maximumFractionDigits:1}).format(value);
+  const difference = pct === null ? 0 : pct - ACCURACY_TARGET;
+  const caseNote = minimumCases ? '、' + answeredCases.size + '/' + minimumCases + 'ケース' : '';
+  const gap = display(Math.abs(difference));
+  const result = !minimum ? '対象設問なし' : !enough
+    ? '判定保留（' + count + '/' + minimum + '問' + caseNote + '）'
+    : difference < 0 ? '目標まで ' + gap + ' ポイント'
+    : '目標到達' + (difference > 0 ? '（+' + gap + ' ポイント）' : '（差 0 ポイント）');
+  return `<div class="accuracy-result"><p class="report-note">${label} <b>${pct === null ? '—' : display(pct) + '%'}</b>（${correct}/${count}問） ／ ${result}</p>
+    <span class="index-track accuracy-track" aria-hidden="true"><span class="index-fill" style="width:${pct ?? 0}%"></span><span class="accuracy-target" style="left:${ACCURACY_TARGET}%"></span></span></div>`;
+}
+
+function caseAccuracyId(caseId, index){
+  return 'B:' + caseId + ':' + ACCURACY_CASE_IDS[caseId][index];
+}
+
+function renderAccuracyScopes(records, category){
+  const inScope = item => !category || item.category === category;
+  const a = QUESTIONS.filter(inScope).map(q => ({id:'A:' + q.id}));
+  const cases = CASE_QUESTIONS.filter(inScope);
+  const b = cases.flatMap(row => row.subs.map((_, index) => ({id:caseAccuracyId(row.id, index), caseId:row.id})));
+  return (category ? '' : `<p class="report-note"><b>暫定学習目標 ${ACCURACY_TARGET}%</b>（横棒の縦線）</p>`) + [
+    ['科目A', a, Math.min(a.length, category ? ACCURACY_MIN.field : ACCURACY_MIN.A), 0],
+    ['科目B', b, Math.min(b.length, category ? ACCURACY_MIN.field : ACCURACY_MIN.B), category ? 0 : Math.min(cases.length, ACCURACY_MIN.cases)]
+  ].map(([label, items, minimum, minimumCases]) => `<div class="accuracy-scope"><p><b>${label}</b></p>
+    ${accuracyRow('初回正答率', items, records, 'first', minimum, minimumCases)}
+    ${accuracyRow('最新正答率', items, records, 'latest', minimum, minimumCases)}</div>`).join('');
+}
+
 function renderReportSummary(id, metrics){
   document.getElementById(id).innerHTML = metrics.map(([label,value]) =>
     `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
@@ -1662,6 +1752,7 @@ function filterReportQuestions(){
 
 function renderReportCategories(openCategories){
   const filter = document.getElementById('report-question-filter').value;
+  const accuracy = loadAccuracy();
   const now = Date.now();
   document.getElementById('report-categories').innerHTML = CATEGORIES.map(category => {
     const categoryStats = getCategoryStats(category.key);
@@ -1681,7 +1772,7 @@ function renderReportCategories(openCategories){
     return `<details class="report-category" data-category="${category.key}" ${openCategories.includes(category.key) ? 'open' : ''}>
       <summary>${trialEscape(category.name)}（${filter === 'all' ? categoryStats.total + '問' : questions.length + '/' + categoryStats.total + '問'}）
       ${categoryMeters(categoryStats)}<span class="report-note">累計正答率 ${categoryStats.accuracyPct === null ? '—' : categoryStats.accuracyPct + '%'} ／ 復習待ち ${categoryStats.waiting}問</span>
-      </summary><ul class="report-list">${rows || '<li>該当する問題はありません。</li>'}</ul></details>`;
+      </summary>${renderAccuracyScopes(accuracy, category.key)}<ul class="report-list">${rows || '<li>該当する問題はありません。</li>'}</ul></details>`;
   }).join('');
 
 }
@@ -1723,6 +1814,7 @@ function showStudyReport(position = null){
     ['習得率', `${stats.pct}%`]
   ]);
 
+  document.getElementById('report-accuracy').innerHTML = renderAccuracyScopes(loadAccuracy());
   const levels = new Map([['未学習',0], ...MASTERY_LABELS.map((_,level) => [`Lv.${level}`,0]), ['レベル未確定',0]]);
   let freeCorrect = 0, freeWrong = 0, freeQuestions = 0;
   for(const question of QUESTIONS){
@@ -2053,6 +2145,7 @@ function selectChoice(i){
   const confirmation = isReview && isMastered(PROGRESS[q.id]);
   const receipt = storyExercise || quizSource === 'studyReport' ? null
     : { id:quizSessionId, index:quizIndex, choice:i, confirmation };
+  const previouslySeen = !!PROGRESS[q.id]?.seen;
   const entry = recordAnswer(q.id, isCorrect, isReview, receipt, !isReview);
   const note = document.getElementById('q-save-note');
   note.hidden = !!entry;
@@ -2060,6 +2153,7 @@ function selectChoice(i){
     note.textContent = '回答を保存できませんでした。もう一度お試しください。';
     return;
   }
+  saveAccuracy([['A:' + q.id, isCorrect, previouslySeen]]);
   const activityMode = storyExercise ? 'storyQuestion' : entry.practice ? 'free'
     : confirmation ? 'confirmation' : isReview ? 'review' : quizSource === 'todaysPick' ? 'pick' : 'new';
   recordStudyActivity(activityMode, {
@@ -2375,6 +2469,8 @@ function finishMockExam(){
     }
   });
   if(completedRechecks && saveProgress(progress)) PROGRESS = progress;
+  saveAccuracy(mockQueue.flatMap((q, index) => Number.isInteger(mockAnswers[index])
+    ? [['A:' + q.id, mockAnswers[index] === q.answer, !progress || !!progress[q.id]?.seen]] : []));
 
   document.getElementById('mock-score-num').innerHTML = `${correct}<small>/${mockQueue.length}</small>`;
   const pct = Math.round((correct / mockQueue.length) * 100);
@@ -2586,6 +2682,9 @@ function checkCaseAnswers(){
     explainEl.className = 'case-sub-explain show ' + (isCorrect ? 'is-correct' : 'is-wrong');
   });
 
+  const seenCase = loadStudyActivity().some(event => event?.caseId === currentCase.id);
+  saveAccuracy(currentCase.subs.map((sub, index) =>
+    [caseAccuracyId(currentCase.id, index), currentCaseAnswers[index] === sub.answer, seenCase]));
   recordStudyActivity(storyExercise ? 'storyCase' : 'case', {
     caseId:currentCase.id, storyId:storyExercise ? storyCurrent : undefined, correct:correctCount, total:currentCase.subs.length
   });
