@@ -36,7 +36,7 @@
   .dash-charm{
     position:absolute; top:-1px; left:14px; transform: translateY(-50%);
     width:16px; height:16px; border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, var(--theme-highlight,#F3E4CE), var(--theme-accent,#B08A6C) 70%);
+    background:radial-gradient(circle at 35% 30%, var(--jewel-dashboard-light,#F3E4CE), var(--jewel-dashboard-dark,#B08A6C) 70%);
     box-shadow: 0 1px 3px rgba(46,43,51,0.25), inset 0 0 0 1px rgba(255,255,255,0.4);
   }
   .dash-charm::after{
@@ -81,16 +81,16 @@
     width:13px; height:13px; border-radius:50%;
     box-shadow: 0 1px 3px rgba(46,43,51,0.2), inset 0 0 0 1px rgba(255,255,255,0.5);
   }
-  .quick-link.new::before{ background:radial-gradient(circle at 35% 30%, var(--theme-track,#DCD3F2), var(--theme-accent,#8B7FD9) 75%); }
-  .quick-link.review::before{ background:radial-gradient(circle at 35% 30%, var(--theme-wash,#F6D9E2), var(--theme-accent,#E993A9) 75%); }
+  .quick-link.new::before{ background:radial-gradient(circle at 35% 30%, var(--jewel-new-light,#DCD3F2), var(--jewel-new-dark,#8B7FD9) 75%); }
+  .quick-link.review::before{ background:radial-gradient(circle at 35% 30%, var(--jewel-review-light,#F6D9E2), var(--jewel-review-dark,#E993A9) 75%); }
   .quick-link-badge{
     width:34px; height:34px; border-radius:50%; flex-shrink:0;
     display:flex; align-items:center; justify-content:center;
     box-shadow: 0 2px 5px rgba(46,43,51,0.15), inset 0 0 0 1px rgba(255,255,255,0.5);
   }
   .quick-link-badge svg{ width:16px; height:16px; }
-  .quick-link.new .quick-link-badge{ background:radial-gradient(circle at 35% 30%, var(--theme-track,#C9BFE8), var(--theme-accent,#8B7FD9) 75%); }
-  .quick-link.review .quick-link-badge{ background:radial-gradient(circle at 35% 30%, var(--theme-track,#F0C3D0), var(--theme-accent,#E993A9) 75%); }
+  .quick-link.new .quick-link-badge{ background:radial-gradient(circle at 35% 30%, var(--jewel-new-light,#C9BFE8), var(--jewel-new-dark,#8B7FD9) 75%); }
+  .quick-link.review .quick-link-badge{ background:radial-gradient(circle at 35% 30%, var(--jewel-review-light,#F0C3D0), var(--jewel-review-dark,#E993A9) 75%); }
   .quick-link-num{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:18px; margin-bottom:2px; }
   .quick-link-label{ font-size:10.5px; color:var(--theme-muted,#8A8390); }
   .quick-link.muted{ opacity:.5; cursor:default; }
@@ -447,10 +447,10 @@
   --theme-success:#286044;--theme-error:#822D41
 }
 [data-study-theme="mauve"]{
-  --theme-bg:#dad6dd;--theme-surface:#f4f3f5;--theme-ink:#392B43;
-  --theme-body:#392B43;--theme-muted:#392B43;--theme-accent:#695171;
-  --theme-border:#91869c;--theme-track:#aea5b6;
-  --theme-wash:#faf1f0;--theme-highlight:#E8C4BF;
+  --theme-bg:#F0E7EF;--theme-surface:#FCF8FA;--theme-ink:#51394E;
+  --theme-body:#51394E;--theme-muted:#71556C;--theme-accent:#51394E;
+  --theme-border:#D4BFCE;--theme-track:#A38BA8;
+  --theme-wash:#DBB3BE;--theme-highlight:#DBB3BE;
   --theme-success:#286044;--theme-error:#822D41
 }
 #screen-top .header-row{align-items:center;gap:8px}
@@ -462,10 +462,17 @@
   color:var(--theme-accent,#76553D);cursor:pointer;padding:0
 }
 .theme-trigger{
-  border-color:var(--theme-border,#C8BCAF);
-  background:var(--theme-wash,#F0EBE0)
+  border:0;background:transparent;box-shadow:none
 }
-.theme-trigger svg{display:block;width:25px;height:25px}
+.theme-trigger .gear-icon{display:block;width:22px;height:22px;flex-shrink:0}
+[data-study-theme="pistachio"]{--jewel-dashboard-light:#FFF1D2;--jewel-dashboard-dark:#C6A66D;--jewel-new-light:#E2EDCA;--jewel-new-dark:#91AC70;--jewel-review-light:#FFDDD0;--jewel-review-dark:#DA937B}
+[data-study-theme="lavender"]{--jewel-dashboard-light:#F9EDBA;--jewel-dashboard-dark:#C6AA58;--jewel-new-light:#E1D5F7;--jewel-new-dark:#9D84CA;--jewel-review-light:#FFF4CE;--jewel-review-dark:#D9BD62}
+[data-study-theme="mint"]{--jewel-dashboard-light:#EBD6BF;--jewel-dashboard-dark:#A68065;--jewel-new-light:#D5F0DF;--jewel-new-dark:#6EAA91;--jewel-review-light:#E9C9C0;--jewel-review-dark:#BD8778}
+[data-study-theme="dusty-blue"]{--jewel-dashboard-light:#F1E4C9;--jewel-dashboard-dark:#BBA17E;--jewel-new-light:#D5E7F6;--jewel-new-dark:#7A9DBD;--jewel-review-light:#F5D5DF;--jewel-review-dark:#C98B9F}
+[data-study-theme="mauve"]{--jewel-dashboard-light:#F4E4D3;--jewel-dashboard-dark:#B49A80;--jewel-new-light:#D8BDE0;--jewel-new-dark:#9874A6;--jewel-review-light:#F2CED5;--jewel-review-dark:#BB8497}
+[data-study-theme="strawberry"]{--jewel-dashboard-light:#FFF0C7;--jewel-dashboard-dark:#D6B477;--jewel-new-light:#E5DCF5;--jewel-new-dark:#AA91CF;--jewel-review-light:#FFD5E3;--jewel-review-dark:#E18EAA}
+[data-study-theme="soda"]{--jewel-dashboard-light:#FFB2B8;--jewel-dashboard-dark:#C93F50;--jewel-new-light:#D5F1E2;--jewel-new-dark:#7CB8A0;--jewel-review-light:#D2E9FA;--jewel-review-dark:#78B2D2}
+[data-study-theme="chocolat"]{--jewel-dashboard-light:#F6E3BD;--jewel-dashboard-dark:#B99A62;--jewel-new-light:#DDE6C9;--jewel-new-dark:#97A579;--jewel-review-light:#EED2CE;--jewel-review-dark:#C38F89}
 #theme-settings{
   box-sizing:border-box;width:min(420px,calc(100% - 24px));max-height:calc(100dvh - 28px);
   padding:20px;border:1px solid var(--theme-border,#DCD5C9);border-radius:18px;
@@ -507,10 +514,7 @@
     <div class="header-row">
       <div class="headline">データのじかん</div>
       <div class="header-tools"><div class="header-date" id="top-date"></div><button class="theme-trigger" id="theme-settings-open" type="button" aria-label="設定" aria-haspopup="dialog" aria-controls="theme-settings" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10.4 3.8a1.65 1.65 0 0 1 3.2 0l.28 1.13a1.12 1.12 0 0 0 1.67.69l1-.6a1.65 1.65 0 0 1 2.26 2.26l-.6 1a1.12 1.12 0 0 0 .69 1.67l1.13.28a1.65 1.65 0 0 1 0 3.2l-1.13.28a1.12 1.12 0 0 0-.69 1.67l.6 1a1.65 1.65 0 0 1-2.26 2.26l-1-.6a1.12 1.12 0 0 0-1.67.69l-.28 1.13a1.65 1.65 0 0 1-3.2 0l-.28-1.13a1.12 1.12 0 0 0-1.67-.69l-1 .6a1.65 1.65 0 0 1-2.26-2.26l.6-1a1.12 1.12 0 0 0-.69-1.67l-1.13-.28a1.65 1.65 0 0 1 0-3.2l1.13-.28a1.12 1.12 0 0 0 .69-1.67l-.6-1a1.65 1.65 0 0 1 2.26-2.26l1 .6a1.12 1.12 0 0 0 1.67-.69z"/>
-          <circle cx="12" cy="11.82" r="3.1"/>
-        </svg>
+        <svg class="gear-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.9 2.9l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6V19a2 2 0 11-4 0v-.2a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.9-2.9l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H3a2 2 0 110-4h.2a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.9-2.9l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.6V3a2 2 0 114 0v.2a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.9 2.9l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.6 1H21a2 2 0 110 4h-.2a1.7 1.7 0 00-1.6 1z"/></svg>
       </button></div>
     </div>
 
@@ -3627,7 +3631,7 @@ store.subscribe(refreshRatings);
   </section>
 </dialog>
 <script>
-const THEME_CATALOG = [{"id":"original","name":"オリジナル","group":"オリジナル","colors":["#F5F1EC","#B08A6C"]},{"id":"strawberry","name":"いちごミルク","group":"同系色","colors":["#F9E3E8","#D88DA5"],"ink":"#492631","accent":"#87364F"},{"id":"soda","name":"クリームソーダ","group":"同系色","colors":["#DFF0F6","#70AFC7"],"ink":"#213E4A","accent":"#23576A"},{"id":"chocolat","name":"ショコラ","group":"同系色","colors":["#E6D5C9","#A6755E"],"ink":"#422E27","accent":"#794435"},{"id":"pistachio","name":"ピスタチオ × ピーチ","group":"バイカラー","colors":["#DCE5C9","#F4C8B7"],"ink":"#2F3B25","accent":"#7D4235"},{"id":"lavender","name":"ラベンダー × レモン","group":"バイカラー","colors":["#E4DAF3","#F8E8A4"],"ink":"#38284C","accent":"#64487C"},{"id":"mint","name":"ミント × ショコラ","group":"バイカラー","colors":["#D4E9DF","#9B7765"],"ink":"#293F36","accent":"#744C3C"},{"id":"dusty-blue","name":"ダスティブルー × ローズ","group":"バイカラー","colors":["#D7E3ED","#E6B9C7"],"ink":"#29394F","accent":"#7C3E55"},{"id":"mauve","name":"モーヴ × スモーキーピンク","group":"バイカラー","colors":["#82758E","#E8C4BF"],"ink":"#392B43","accent":"#695171"}];
+const THEME_CATALOG = [{"id":"original","name":"オリジナル","group":"オリジナル","colors":["#F5F1EC","#B08A6C"]},{"id":"strawberry","name":"いちごミルク","group":"同系色","colors":["#F9E3E8","#D88DA5"],"ink":"#492631","accent":"#87364F"},{"id":"soda","name":"クリームソーダ","group":"同系色","colors":["#DFF0F6","#70AFC7"],"ink":"#213E4A","accent":"#23576A"},{"id":"chocolat","name":"ショコラ","group":"同系色","colors":["#E6D5C9","#A6755E"],"ink":"#422E27","accent":"#794435"},{"id":"pistachio","name":"ピスタチオ × ピーチ","group":"バイカラー","colors":["#DCE5C9","#F4C8B7"],"ink":"#2F3B25","accent":"#7D4235"},{"id":"lavender","name":"ラベンダー × レモン","group":"バイカラー","colors":["#E4DAF3","#F8E8A4"],"ink":"#38284C","accent":"#64487C"},{"id":"mint","name":"ミント × ショコラ","group":"バイカラー","colors":["#D4E9DF","#9B7765"],"ink":"#293F36","accent":"#744C3C"},{"id":"dusty-blue","name":"ダスティブルー × ローズ","group":"バイカラー","colors":["#D7E3ED","#E6B9C7"],"ink":"#29394F","accent":"#7C3E55"},{"id":"mauve","name":"モーヴ × スモーキーピンク","group":"バイカラー","colors":["#A38BA8","#DBB3BE"],"ink":"#51394E","accent":"#51394E"}];
 (() => {
   const themes = THEME_CATALOG;
   const key = 'dm-appearance-theme-v1';
